@@ -1,0 +1,81 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import designImg from '../../assets/services/flagship/design-planning.jpg';
+import residentialImg from '../../assets/services/flagship/residential.jpg';
+import commercialImg from '../../assets/services/flagship/commercial.jpg';
+import turnkeyImg from '../../assets/services/flagship/turnkey.jpg';
+
+const services = [
+  { slug: 'design-planning', title: 'Design & Planning', desc: 'Merging modern architecture with functional layout design and Vastu principles. Every project begins with an intelligent spatial logic that respects both the site context and the client’s lifestyle. We prioritize natural light, enduring materials, and clear circulation to create spaces that feel inherently right.', img: designImg },
+  { slug: 'residential', title: 'Residential Construction', desc: 'Delivering bespoke homes for families and NRIs with uncompromising quality. We build with an exacting attention to detail, ensuring structural integrity and precise finishes at every stage. Our transparent process provides peace of mind, translating architectural vision into a permanent, lived-in reality.', img: residentialImg },
+  { slug: 'commercial', title: 'Commercial & Multi-Storied', desc: 'Executing complex commercial builds and multi-storied structures. We manage scale without sacrificing precision, coordinating rigorous structural requirements and specialized engineering systems. Our focus is on delivering robust, high-performance buildings that meet demanding commercial standards on schedule.', img: commercialImg },
+  { slug: 'turnkey', title: 'End-to-End Delivery', desc: 'A seamless, transparent turnkey experience from concept to final handover. By managing both the architectural planning and the complete construction lifecycle, we eliminate the friction between design and execution. Clients receive a finished, move-in ready environment built exactly to specification.', img: turnkeyImg },
+];
+---
+
+<Layout 
+  title="Capabilities"
+  description="Our construction and architectural capabilities at Prime Homes, including Design & Planning, Residential Construction, Commercial & Multi-Storied, and Turnkey Delivery."
+>
+  <section class="pt-48 pb-24 px-6 md:px-12 max-w-screen-2xl mx-auto border-b border-brand-border">
+    <div class="max-w-4xl mb-20">
+      <p class="text-brand-accent text-xs font-bold tracking-widest uppercase mb-6">Capabilities</p>
+      <h1 class="text-fluid-2 font-serif font-bold text-brand-primary leading-tight mb-8">
+        How we build.
+      </h1>
+      <p class="text-2xl text-brand-secondary font-light leading-relaxed">
+        Our services are designed to provide a transparent, client-focused experience backed by extensive construction expertise.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-24 px-6 md:px-12 max-w-screen-2xl mx-auto">
+    <div class="space-y-32">
+      {services.map((service, index) => (
+        <div class={`grid grid-cols-1 xl:grid-cols-12 gap-12 xl:gap-24 items-center`}>
+          <div class={`xl:col-span-7 ${index % 2 !== 0 ? 'xl:order-2' : ''}`}>
+            {service.slug === 'design-planning' ? (
+              <a href={`/services/${service.slug}`} class="block group overflow-hidden bg-brand-border">
+                <Image
+                  src={service.img}
+                  alt={service.title}
+                  class="w-full h-[70vh] object-cover object-center transition-transform duration-1000 group-hover:scale-105"
+                  widths={[400, 640, 800, 1024]}
+                  sizes="(max-width: 1280px) 100vw, 58vw"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  fetchpriority={index === 0 ? 'high' : 'auto'}
+                  decoding="async"
+                />
+              </a>
+            ) : (
+              <div class="block overflow-hidden bg-brand-border">
+                <Image
+                  src={service.img}
+                  alt={service.title}
+                  class="w-full h-[70vh] object-cover object-center"
+                  widths={[400, 640, 800, 1024]}
+                  sizes="(max-width: 1280px) 100vw, 58vw"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              </div>
+            )}
+          </div>
+          <div class={`xl:col-span-5 ${index % 2 !== 0 ? 'xl:order-1' : ''}`}>
+            <span class="text-brand-accent font-serif text-2xl italic block mb-6">0{index + 1}</span>
+            <h2 class="font-serif text-4xl md:text-5xl font-bold text-brand-primary mb-6">{service.title}</h2>
+            <p class="text-brand-secondary text-lg leading-relaxed mb-12">{service.desc}</p>
+            
+            {service.slug === 'design-planning' && (
+              <a href={`/services/${service.slug}`} class="group relative inline-flex items-center justify-center px-8 py-4 border border-brand-border/60 text-brand-primary text-[10px] font-bold tracking-[0.2em] uppercase overflow-hidden hover:border-brand-primary transition-all duration-500">
+                <span class="absolute inset-0 bg-brand-primary transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out"></span>
+                <span class="relative z-10 group-hover:text-brand-light transition-colors duration-500">Explore Capability</span>
+              </a>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Layout>

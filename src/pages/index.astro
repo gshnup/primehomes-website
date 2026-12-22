@@ -1,0 +1,267 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PlaceholderImage from '../components/ui/PlaceholderImage.astro';
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+
+const allProjects = await getCollection('projects');
+const featuredProjects = allProjects
+  .filter(p => p.data.featured)
+  .sort((a, b) => {
+    if (a.data.sector === 'Commercial') return -1;
+    if (b.data.sector === 'Commercial') return 1;
+    return b.id.localeCompare(a.id);
+  });
+---
+
+<Layout 
+  title="Builders & Developers in Kannur"
+  description="Prime Homes is a premier construction and architectural firm in Kannur, Kerala, specializing in premium residential, commercial, and turnkey projects built on a foundation of trust."
+  headerTheme="dark"
+>
+  <!-- HERO SECTION -->
+  <section class="relative min-h-[90vh] md:min-h-screen w-full flex flex-col justify-center overflow-hidden bg-brand-primary pb-20 md:pb-0">
+    <!-- Cinematic Background -->
+    <div class="absolute inset-0 z-0 bg-brand-primary">
+      <div class="w-full h-full">
+        {featuredProjects[0]?.data.coverImage && (
+          <Image 
+            src={featuredProjects[0].data.coverImage} 
+            alt="Featured Project" 
+            class="w-full h-full object-cover blur-[1px] opacity-80 scale-105" 
+            widths={[400, 640, 768, 1024, 1440, 1920]}
+            sizes="100vw"
+            loading="eager" 
+            fetchpriority="high" 
+            quality={75}
+          />
+        )}
+      </div>
+      <!-- Subtle uniform scrim for text readability -->
+      <div class="absolute inset-0 bg-black/30 pointer-events-none"></div>
+    </div>
+    
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-screen-2xl mx-auto px-6 md:px-12 2xl:px-32 w-full pt-32 md:pt-0">
+      <div class="max-w-4xl reveal">
+
+        <!-- Headline -->
+        <h1 class="text-fluid-1 md:text-fluid-2 font-serif font-bold text-brand-light leading-[1.05] tracking-tight mb-8 reveal reveal-delay-100">
+          Building the future.<br/>
+          <span class="text-brand-light/90 italic font-light">Restoring the past.</span>
+        </h1>
+        
+        <!-- Supporting Copy -->
+        <p class="text-brand-light/70 text-lg md:text-xl font-light leading-relaxed max-w-2xl mb-12 reveal reveal-delay-200">
+          Every home we build begins with a conversation — about how you live, what matters to your family, and what your land can become. Over 60 homes across Kannur stand as proof that when the right builder meets the right vision, the result is something that lasts.
+        </p>
+        
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 md:gap-8 reveal reveal-delay-300">
+          <a href="/projects" class="group relative px-8 py-4 bg-brand-light text-brand-primary text-[11px] font-semibold tracking-[0.2em] uppercase overflow-hidden border border-brand-light transition-colors duration-500 hover:bg-brand-primary hover:text-brand-light">
+            <span class="relative z-10">View Our Projects</span>
+          </a>
+          
+          <a href="/contact" class="group flex items-center gap-4 text-[11px] font-semibold tracking-[0.2em] uppercase text-brand-light hover:text-brand-light/70 transition-colors duration-500">
+            Discuss Your Project
+            <span class="w-8 h-[1px] bg-brand-light transition-all duration-500 group-hover:w-12 group-hover:bg-brand-light/70"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST SECTION (Flagship Architectural Manifesto) -->
+  <section class="bg-brand-light text-brand-primary pt-16 lg:pt-20 relative z-20">
+    <div class="max-w-screen-2xl mx-auto px-6 md:px-12 2xl:px-32">
+      
+      <!-- Top: Context -->
+      <div class="flex justify-between items-end border-b border-brand-border/60 pb-6 mb-12 md:mb-16 reveal">
+        <h2 class="text-[10px] font-bold tracking-[0.3em] uppercase text-brand-secondary">
+          Why Families Choose Prime Homes
+        </h2>
+        <div class="text-[10px] font-bold tracking-[0.3em] uppercase text-brand-secondary/50 hidden sm:block">
+          The Proof
+        </div>
+      </div>
+
+      <!-- Middle: Belief (Manifesto Lockup) -->
+      <div class="mb-16 md:mb-24 grid grid-cols-1 md:grid-cols-12 reveal reveal-delay-100">
+        <div class="md:col-span-10 md:col-start-2 lg:col-span-8 lg:col-start-3 text-center">
+          <p class="text-3xl md:text-4xl lg:text-[3.25rem] font-serif font-light leading-[1.3] text-brand-primary text-balance mx-auto">
+            We believe the best homes are built on <span class="italic text-brand-secondary">honest conversations</span> and <span class="italic text-brand-secondary">careful planning</span>.
+          </p>
+          <div class="mt-8 md:mt-10 flex justify-center">
+            <div class="w-[1px] h-8 md:h-12 bg-brand-border/60"></div>
+          </div>
+          <p class="mt-8 md:mt-10 text-xs md:text-sm font-semibold text-brand-secondary tracking-[0.2em] uppercase leading-relaxed max-w-xl mx-auto text-balance">
+            And the kind of attention that only comes from a team that genuinely cares about the outcome.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bottom: Evidence Field -->
+      <div class="border-t border-b border-brand-border/60 reveal reveal-delay-300">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          
+          <!-- Dominant Proof Point -->
+          <div class="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-brand-border/60 pt-12 pb-16 lg:pb-32 lg:pr-16 relative flex flex-col justify-between">
+            <div class="flex justify-between items-start mb-24 lg:mb-40">
+              <div class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-secondary/80 leading-relaxed">
+                Homes Built<br>Across Kannur
+              </div>
+              <div class="text-[10px] font-bold tracking-[0.3em] uppercase text-brand-secondary/30">01</div>
+            </div>
+            <div class="text-[8rem] md:text-[12rem] lg:text-[15rem] font-serif text-brand-primary leading-[0.75] tracking-tighter -ml-2 lg:-ml-4">
+              60<span class="text-[4rem] md:text-[6rem] lg:text-[8rem] align-top text-brand-accent/60 ml-1">+</span>
+            </div>
+          </div>
+
+          <!-- Secondary Proof Points -->
+          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1">
+            
+            <!-- Proof Point 02 -->
+            <div class="border-b lg:border-b border-brand-border/60 sm:border-r lg:border-r-0 pt-12 pb-16 lg:pb-16 px-0 sm:px-8 lg:px-12 relative flex flex-col justify-between">
+              <div class="flex justify-between items-start mb-16 lg:mb-24">
+                <div class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-secondary/80 leading-relaxed">
+                  Years of<br>Consistent Delivery
+                </div>
+                <div class="text-[10px] font-bold tracking-[0.3em] uppercase text-brand-secondary/30">02</div>
+              </div>
+              <div class="text-[6rem] md:text-[7rem] lg:text-[8rem] font-serif text-brand-primary leading-[0.8] tracking-tighter">
+                10<span class="text-[3rem] md:text-[3.5rem] lg:text-[4rem] align-top text-brand-accent/60 ml-1">+</span>
+              </div>
+            </div>
+
+            <!-- Proof Point 03 -->
+            <div class="pt-12 pb-16 lg:pb-16 px-0 sm:px-8 lg:px-12 relative flex flex-col justify-between">
+              <div class="flex justify-between items-start mb-16 lg:mb-24">
+                <div class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-secondary/80 leading-relaxed">
+                  Managing Partners<br>Personally Involved
+                </div>
+                <div class="text-[10px] font-bold tracking-[0.3em] uppercase text-brand-secondary/30">03</div>
+              </div>
+              <div class="text-[6rem] md:text-[7rem] lg:text-[8rem] font-serif text-brand-primary leading-[0.8] tracking-tighter">
+                2
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- PROCESS SECTION -->
+  <section class="py-40 bg-brand-primary text-brand-light">
+    <div class="max-w-screen-2xl mx-auto px-6 md:px-12 2xl:px-32">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-20 lg:gap-8">
+        
+        <!-- Section Header -->
+        <div class="lg:col-span-5 reveal">
+          <div class="sticky top-32">
+            <h2 class="text-[10px] font-bold tracking-[0.3em] uppercase text-brand-light/50 mb-8 flex items-center gap-4">
+              Our Methodology
+            </h2>
+            <h3 class="text-5xl md:text-6xl lg:text-7xl font-serif font-bold leading-[1.05] mb-10 text-balance">How We<br/>Build</h3>
+            <p class="text-brand-light/60 font-light leading-relaxed max-w-sm text-lg">
+              A transparent, disciplined approach to construction. From initial site feasibility to final handover, every phase is engineered for clarity, quality, and your peace of mind.
+            </p>
+          </div>
+        </div>
+
+        <!-- Steps List -->
+        <div class="lg:col-span-6 lg:col-start-7 flex flex-col">
+          <!-- Step 1 -->
+          <div class="py-12 border-t border-brand-light/10 flex gap-6 md:gap-12 items-start reveal reveal-delay-100">
+            <div class="text-[10px] font-semibold tracking-[0.3em] uppercase text-brand-light/40 pt-2 shrink-0 whitespace-nowrap">[ 01 ]</div>
+            <div>
+              <h4 class="text-3xl md:text-4xl font-serif font-bold mb-6 text-brand-light">Consult</h4>
+              <p class="text-brand-light/60 font-light leading-relaxed max-w-lg text-lg">We begin by understanding your vision, analyzing your site's unique characteristics, and establishing clear parameters for what matters most to your family.</p>
+            </div>
+          </div>
+          
+          <!-- Step 2 -->
+          <div class="py-12 border-t border-brand-light/10 flex gap-6 md:gap-12 items-start reveal reveal-delay-200">
+            <div class="text-[10px] font-semibold tracking-[0.3em] uppercase text-brand-light/40 pt-2 shrink-0 whitespace-nowrap">[ 02 ]</div>
+            <div>
+              <h4 class="text-3xl md:text-4xl font-serif font-bold mb-6 text-brand-light">Design</h4>
+              <p class="text-brand-light/60 font-light leading-relaxed max-w-lg text-lg">Functional space planning meets architectural integrity — balancing aesthetic preferences, Vastu principles, and practical daily living requirements.</p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="py-12 border-t border-brand-light/10 flex gap-6 md:gap-12 items-start reveal reveal-delay-300">
+            <div class="text-[10px] font-semibold tracking-[0.3em] uppercase text-brand-light/40 pt-2 shrink-0 whitespace-nowrap">[ 03 ]</div>
+            <div>
+              <h4 class="text-3xl md:text-4xl font-serif font-bold mb-6 text-brand-light">Build</h4>
+              <p class="text-brand-light/60 font-light leading-relaxed max-w-lg text-lg">Transparent execution with regular on-site updates, honest timelines, rigorous material quality control, and direct access to our leadership team.</p>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="py-12 border-t border-b border-brand-light/10 flex gap-6 md:gap-12 items-start reveal reveal-delay-400">
+            <div class="text-[10px] font-semibold tracking-[0.3em] uppercase text-brand-light/40 pt-2 shrink-0 whitespace-nowrap">[ 04 ]</div>
+            <div>
+              <h4 class="text-3xl md:text-4xl font-serif font-bold mb-6 text-brand-light">Deliver</h4>
+              <p class="text-brand-light/60 font-light leading-relaxed max-w-lg text-lg">A flawless handover process with obsessive attention to every finishing detail, backed by our continued support long after you move in.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECENT PROJECTS PREVIEW -->
+  <section class="py-40 bg-brand-light text-brand-primary">
+    <div class="max-w-screen-2xl mx-auto px-6 md:px-12 2xl:px-32">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-24 gap-8 reveal">
+        <div>
+          <h2 class="text-fluid-3 font-serif font-bold text-brand-primary mb-6">Places We've Built</h2>
+          <p class="text-brand-secondary text-lg max-w-xl font-light">A glimpse into recent residential and commercial projects across Kannur.</p>
+        </div>
+        <a href="/projects" class="inline-flex items-center gap-4 text-[11px] font-semibold tracking-[0.2em] uppercase text-brand-primary hover:text-brand-primary/70 transition-colors duration-500 group">
+          View all projects
+          <span class="w-8 h-[1px] bg-brand-primary transition-all duration-500 group-hover:w-12 group-hover:bg-brand-primary/70"></span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-y-24 gap-x-8 md:gap-x-12">
+        {featuredProjects.map((project, idx) => (
+          <a href={`/projects/${project.id}`} class={`group block cursor-pointer reveal reveal-delay-${(idx + 1) * 100} ${idx === 0 ? 'md:col-span-12' : 'md:col-span-6'}`}>
+            <div class={`relative w-full overflow-hidden mb-8 bg-brand-border/30 ${idx === 0 ? 'aspect-[4/3] md:aspect-[16/9]' : 'aspect-[4/5]'}`}>
+              <div class="absolute inset-0 transition-transform duration-[2000ms] ease-out group-hover:scale-[1.03]">
+                {project.data.coverImage ? (
+                  <Image
+                    src={project.data.coverImage}
+                    alt=""
+                    class={`w-full h-full object-cover !mix-blend-normal transition-all duration-1000 grayscale group-hover:grayscale-0 ${
+                      project.id === 'residence-03' || project.id === 'residence-06'
+                        ? 'object-[20%_center] md:object-center'
+                        : 'object-center'
+                    }`}
+                    widths={[400, 640, 800, 1024, 1440]}
+                    sizes={idx === 0 ? '100vw' : '(max-width: 768px) 100vw, 50vw'}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <PlaceholderImage width="100%" height="100%" text={`[PROJECT ${idx + 1}]`} className="object-cover !mix-blend-normal grayscale group-hover:grayscale-0 transition-all duration-1000" />
+                )}
+              </div>
+            </div>
+            <div class="flex justify-between items-start pt-2">
+              <div class="flex flex-col">
+                <h3 class="text-2xl md:text-3xl font-serif font-bold mb-3 transition-colors duration-500 text-brand-primary">{project.data.title}</h3>
+                <p class="text-brand-secondary/70 text-[10px] font-semibold tracking-[0.2em] uppercase">{project.data.location}</p>
+              </div>
+              <span class="text-[10px] font-semibold tracking-[0.2em] text-brand-primary/50 uppercase mt-2">{project.data.year}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

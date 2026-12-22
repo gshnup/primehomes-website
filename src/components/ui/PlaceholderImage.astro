@@ -1,0 +1,48 @@
+---
+interface Props {
+  width?: string;
+  height?: string;
+  text?: string;
+  className?: string;
+  src?: string;
+  loading?: 'lazy' | 'eager';
+}
+
+const { width = '100%', height = '400px', text = 'Placeholder Image', className = '', src, loading = 'lazy' } = Astro.props;
+
+// List of premium architectural Unsplash images to act as placeholders
+const defaultImages = [
+  "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2075&auto=format&fit=crop", // Modern mansion
+  "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=2074&auto=format&fit=crop", // Minimalist interior
+  "https://images.unsplash.com/photo-1517581177682-a085bc7cb752?q=80&w=2073&auto=format&fit=crop", // Concrete detail
+  "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop", // Facade
+  "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=2070&auto=format&fit=crop", // Living room
+  "https://images.unsplash.com/photo-1541888086425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop", // Construction site
+  "https://images.unsplash.com/photo-1613545325278-f24b0cae1224?q=80&w=2070&auto=format&fit=crop", // Modern villa dusk
+  "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=2071&auto=format&fit=crop"  // Architectural detail
+];
+
+// Simple hash to consistently pick the same image for the same text
+const hash = text.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+const imageUrl = src || defaultImages[hash % defaultImages.length];
+---
+
+<div 
+  class={`relative flex items-center justify-center overflow-hidden bg-brand-primary ${className}`} 
+  style={`width: ${width}; height: ${height};`}
+>
+  <img 
+    src={imageUrl} 
+    alt={text}
+    loading={loading}
+    decoding="async"
+    class="absolute inset-0 w-full h-full object-cover transition-all duration-600"
+  />
+  <div class="absolute inset-0 bg-[#3d3129]/10 mix-blend-multiply pointer-events-none"></div>
+  
+  <div class="relative z-10 px-4 py-2 bg-brand-light/90 backdrop-blur-sm border border-brand-primary/10 opacity-0 hover:opacity-100 transition-opacity duration-300">
+    <span class="text-brand-primary font-medium tracking-[0.2em] uppercase text-[10px]">
+      {text}
+    </span>
+  </div>
+</div>

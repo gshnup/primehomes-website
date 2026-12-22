@@ -1,0 +1,439 @@
+backend:
+  name: github
+  repo: your-github-username/your-primehomes-repo
+  branch: main
+  auth_type: additions
+  base_url: https://your-cms-additions-worker.example.workers.dev
+
+media_folder: "public/images"
+public_folder: "/images"
+
+media_library:
+  name: default
+  config:
+    max_file_size: 20971520 # 20MB limit (in bytes) to allow high-res photography while preventing repository bloat
+    slugify_filename: true # Automatically slugifies uploaded file names (removes spaces/special characters)
+
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  # ============================================================================
+  # PROJECTS PORTFOLIO COLLECTION
+  # ============================================================================
+  - name: "projects"
+    label: "Projects Portfolio"
+    label_singular: "Project"
+    folder: "src/content/projects"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    media_folder: "/src/assets/projects/master"
+    public_folder: "../../assets/projects/master"
+    summary: "{{title}} ({{year}}) — {{sector}}"
+    sortable_fields:
+      fields: ["year", "title", "sector"]
+      default:
+        field: "year"
+        direction: "descending"
+    view_filters:
+      - name: "residential"
+        label: "Residential"
+        field: "sector"
+        pattern: "Residential"
+      - name: "commercial"
+        label: "Commercial"
+        field: "sector"
+        pattern: "Commercial"
+      - name: "featured"
+        label: "Featured Only"
+        field: "featured"
+        pattern: true
+    view_groups:
+      - name: "sector"
+        label: "By Sector"
+        field: "sector"
+    fields:
+      # --- 1. Project Identity ---
+      - label: "Project Title"
+        name: "title"
+        widget: "string"
+        required: true
+        hint: "Full name of the project (e.g. Commercial Complex A or Residence B)"
+
+      - label: "Project Sector / Category"
+        name: "sector"
+        widget: "select"
+        options: ["Residential", "Commercial"]
+        required: true
+        hint: "Select whether this project is a Residential home or Commercial development"
+
+      - label: "Project Location"
+        name: "location"
+        widget: "string"
+        required: true
+        hint: "Geographic location or neighborhood (e.g. District, Region)"
+
+      - label: "Completion Year"
+        name: "year"
+        widget: "number"
+        value_type: "int"
+        required: true
+        hint: "The calendar year construction was completed or handed over (e.g. 2024)"
+
+      - label: "Client / Homeowner Name"
+        name: "client"
+        widget: "string"
+        required: false
+        hint: "Name of the homeowner or corporate client (optional; leave blank if client prefers privacy)"
+
+      - label: "Feature on Homepage"
+        name: "featured"
+        widget: "boolean"
+        default: false
+        hint: "Turn on to feature this project prominently on the Homepage showcase and pin it to the top of the Portfolio"
+
+      # --- 2. Project Introduction & Narrative ---
+      - label: "Short Project Summary"
+        name: "description"
+        widget: "text"
+        required: true
+        hint: "1-2 sentence overview displayed on project preview cards and as the introductory lead on the project page"
+
+      - label: "Detailed Project Narrative & Case Study"
+        name: "body"
+        widget: "markdown"
+        required: false
+        hint: "Full architectural story, design philosophy, construction materials, room highlights, and special engineering features"
+
+      # --- 3. Project Photography ---
+      - label: "Cover Photograph"
+        name: "coverImage"
+        widget: "image"
+        required: false
+        hint: "Primary high-resolution photograph representing this project. Appears on the Homepage, portfolio cards, and hero header"
+
+      - label: "Gallery Photographs"
+        name: "gallery"
+        widget: "list"
+        required: false
+        hint: "Additional showcase photographs displaying interior spaces, elevation angles, and fine finishes. Drag items to reorder"
+        field:
+          label: "Gallery Photograph"
+          name: "image"
+          widget: "image"
+
+      # --- 4. Project Deliverables & Specifications ---
+      - label: "Scope of Work"
+        name: "scope"
+        widget: "list"
+        required: false
+        hint: "Key deliverables completed by Prime Homes (e.g. Architectural Space Planning, Structural Execution, Turnkey Finishing)"
+        field:
+          label: "Deliverable / Scope Item"
+          name: "item"
+          widget: "string"
+
+      - label: "Key Project Facts & Statistics"
+        name: "stats"
+        widget: "list"
+        required: false
+        hint: "Important numerical facts such as Built-up Area (e.g. 3,200 sq.ft.), Floors (e.g. G + 2), or Handover Timeline (e.g. 14 Months)"
+        fields:
+          - label: "Metric Label (e.g. Built-up Area)"
+            name: "label"
+            widget: "string"
+          - label: "Metric Value (e.g. 3,200 sq.ft.)"
+            name: "value"
+            widget: "string"
+
+      - label: "Primary Related Service"
+        name: "relatedService"
+        widget: "select"
+        options:
+          - label: "Design & Planning"
+            value: "design-planning"
+          - label: "Residential Construction"
+            value: "residential"
+          - label: "Commercial & Multi-Storied"
+            value: "commercial"
+          - label: "End-to-End Delivery (Turnkey)"
+            value: "turnkey"
+        required: false
+        hint: "Choose the main Prime Homes capability associated with this project. You may leave this blank if not applicable"
+
+  # --- Sidebar Navigation Divider ---
+  - name: "divider_1"
+    divider: true
+
+  # ============================================================================
+  # WEBSITE PAGES SINGLETONS
+  # ============================================================================
+  - name: "pages"
+    label: "Website Pages"
+    files:
+      - name: "about"
+        label: "About Page (Our Story)"
+        file: "src/content/about/index.md"
+        format: "frontmatter"
+        media_folder: "/src/assets/about"
+        public_folder: "../../assets/about"
+        fields:
+          # --- 1. Search Engine & Social Sharing ---
+          - label: "Search Engine & Social Sharing (SEO)"
+            name: "seo"
+            widget: "object"
+            fields:
+              - label: "Page Title"
+                name: "title"
+                widget: "string"
+                hint: "Page title displayed in browser tabs and Google search results"
+              - label: "Meta Description"
+                name: "description"
+                widget: "text"
+                hint: "1-2 sentence description displayed in search engine snippets"
+
+          # --- 2. Company Introduction Header ---
+          - label: "Company Introduction Header (Top of Page)"
+            name: "hero"
+            widget: "object"
+            fields:
+              - label: "Eyebrow Badge"
+                name: "kicker"
+                widget: "string"
+                hint: "Small uppercase label above the main heading (e.g. Our Story · Kannur, Kerala)"
+              - label: "Primary Heading — Line 1"
+                name: "headingLine1"
+                widget: "string"
+                hint: "First line of main heading (e.g. Built on experience.)"
+              - label: "Primary Heading — Line 2"
+                name: "headingLine2"
+                widget: "string"
+                hint: "Second line of main heading (e.g. Designed for life.)"
+              - label: "Opening Narrative Lead"
+                name: "lead"
+                widget: "text"
+                hint: "Introductory hero paragraph setting the tone for the company narrative"
+
+          # --- 3. Design Philosophy & Mission Statements ---
+          - label: "Design Philosophy & Mission Statements"
+            name: "statements"
+            widget: "object"
+            fields:
+              - label: "Design Studio Photograph"
+                name: "studioImage"
+                widget: "image"
+                media_folder: "/src/assets/about"
+                public_folder: "../../assets/about"
+                hint: "Atmospheric photograph of architectural plans, models, or design studio"
+              - label: "Studio Photograph Description"
+                name: "studioImageAlt"
+                widget: "string"
+                hint: "Accessibility description explaining what is shown in the studio image"
+              - label: "Mission Section Label"
+                name: "missionLabel"
+                widget: "string"
+                hint: "Uppercase category title (e.g. Architectural Integrity)"
+              - label: "Mission Statement Narrative"
+                name: "missionText"
+                widget: "text"
+                hint: "Paragraph describing the design philosophy and architectural standards"
+              - label: "Materials & Craftsmanship Photograph"
+                name: "materialsImage"
+                widget: "image"
+                media_folder: "/src/assets/about"
+                public_folder: "../../assets/about"
+                hint: "Detail photograph showcasing enduring materials, woodwork, or masonry"
+              - label: "Materials Photograph Description"
+                name: "materialsImageAlt"
+                widget: "string"
+                hint: "Accessibility description explaining what is shown in the materials image"
+              - label: "Vision Section Label"
+                name: "visionLabel"
+                widget: "string"
+                hint: "Uppercase category title (e.g. Enduring Precision)"
+              - label: "Vision Statement Narrative"
+                name: "visionText"
+                widget: "text"
+                hint: "Paragraph describing the long-term vision and structural commitment"
+
+          # --- 4. Company Leadership & Founders ---
+          - label: "Company Leadership & Founders"
+            name: "leadership"
+            widget: "object"
+            fields:
+              - label: "Leadership Section Heading"
+                name: "heading"
+                widget: "string"
+                hint: "Section title (e.g. Leadership)"
+              - label: "Founders & Partners"
+                name: "founders"
+                widget: "list"
+                hint: "Profiles of the founding partners. Click to expand and edit credentials"
+                fields:
+                  - label: "Full Name"
+                    name: "name"
+                    widget: "string"
+                    hint: "Founder's name (e.g. Partner A or Partner B)"
+                  - label: "Educational Degree / Credentials (Optional)"
+                    name: "degree"
+                    widget: "string"
+                    required: false
+                    hint: "Professional credentials displayed beside the name (e.g. B.Tech)"
+                  - label: "Portrait Photograph"
+                    name: "portrait"
+                    widget: "image"
+                    media_folder: "/src/assets/portraits"
+                    public_folder: "../../assets/portraits"
+                    hint: "Professional circular headshot portrait"
+                  - label: "Portrait Description"
+                    name: "portraitAlt"
+                    widget: "string"
+                    hint: "Accessibility description (e.g. Partner A, Managing Partner at Prime Homes)"
+                  - label: "Titles & Designations"
+                    name: "titles"
+                    widget: "list"
+                    hint: "One title per line (e.g. Managing Partner, Vastu Consultant)"
+                    field:
+                      label: "Title / Designation"
+                      name: "title"
+                      widget: "string"
+
+          # --- 5. Our Story Narrative ---
+          - label: "Our Story Narrative"
+            name: "story"
+            widget: "object"
+            fields:
+              - label: "Story Section Heading"
+                name: "heading"
+                widget: "string"
+                hint: "Editorial heading (e.g. A decade of building trust across Kannur.)"
+              - label: "Story Paragraphs"
+                name: "paragraphs"
+                widget: "list"
+                hint: "Sequential paragraphs telling the story of Prime Homes from 2016 to present"
+                field:
+                  label: "Paragraph"
+                  name: "paragraph"
+                  widget: "text"
+
+          # --- 6. Core Company Values ---
+          - label: "Core Company Values"
+            name: "values"
+            widget: "object"
+            fields:
+              - label: "Values Section Heading"
+                name: "heading"
+                widget: "string"
+                hint: "Section title (e.g. Pillars of Our Practice)"
+              - label: "Value Pillars"
+                name: "items"
+                widget: "list"
+                hint: "The foundational principles guiding every Prime Homes construction build"
+                fields:
+                  - label: "Value Title"
+                    name: "title"
+                    widget: "string"
+                    hint: "Pillar name (e.g. Transparent Contracting or On-Time Delivery)"
+                  - label: "Value Description"
+                    name: "description"
+                    widget: "text"
+                    hint: "Explanation of how Prime Homes upholds this standard in practice"
+
+          # --- 7. Meet Our Team Showcase ---
+          - label: "Meet Our Team Showcase"
+            name: "teamTeaser"
+            widget: "object"
+            fields:
+              - label: "Eyebrow Badge"
+                name: "kicker"
+                widget: "string"
+                hint: "Small uppercase label (e.g. The People Behind Prime Homes)"
+              - label: "Section Headline"
+                name: "heading"
+                widget: "string"
+                hint: "Feature heading (e.g. Craftsmanship powered by dedicated engineers.)"
+              - label: "Narrative Description"
+                name: "description"
+                widget: "text"
+                hint: "Overview describing the engineering, supervision, and site teams"
+              - label: "Team Photograph"
+                name: "image"
+                widget: "image"
+                media_folder: "/src/assets/team"
+                public_folder: "../../assets/team"
+                hint: "High-resolution photograph of the company team on stage or at work"
+              - label: "Team Photograph Description"
+                name: "imageAlt"
+                widget: "string"
+                hint: "Accessibility description explaining what is shown in the team photo"
+              - label: "Image Caption"
+                name: "imageCaption"
+                widget: "string"
+                default: "Prime Homes Team"
+                required: false
+                hint: "Caption displayed directly beneath the photograph (e.g. Prime Homes Team)"
+              - label: "Interactive Link Label"
+                name: "imageLinkText"
+                widget: "string"
+                default: "Meet the Team"
+                required: false
+                hint: "Arrow link text displayed beside the photo caption (e.g. Meet the Team)"
+              - label: "Button Label"
+                name: "ctaLabel"
+                widget: "string"
+                hint: "Button text in the left text column (e.g. Meet the Team)"
+              - label: "Button URL Link"
+                name: "ctaHref"
+                widget: "string"
+                hint: "Target page URL for the button and image card (e.g. /team)"
+
+          # --- 8. 10th Anniversary Milestone Feature ---
+          - label: "10th Anniversary Milestone Feature"
+            name: "anniversaryFeature"
+            widget: "object"
+            fields:
+              - label: "Milestone Eyebrow"
+                name: "kicker"
+                widget: "string"
+                hint: "Milestone badge (e.g. 2016 – 2026 · A Milestone Decade)"
+              - label: "Feature Headline"
+                name: "heading"
+                widget: "string"
+                hint: "Anniversary title (e.g. Celebrating a decade of architectural excellence.)"
+              - label: "Narrative Description"
+                name: "description"
+                widget: "text"
+                hint: "Narrative reflecting on 10 years of client trust, engineering milestones, and homeowner relationships"
+              - label: "Anniversary Celebration Photograph"
+                name: "image"
+                widget: "image"
+                media_folder: "/src/assets/10th anniversary"
+                public_folder: "../../assets/10th anniversary"
+                hint: "Celebration photograph of founders, team members, and homeowners"
+              - label: "Anniversary Photograph Description"
+                name: "imageAlt"
+                widget: "string"
+                hint: "Accessibility description explaining what is shown in the celebration photo"
+              - label: "Image Caption"
+                name: "imageCaption"
+                widget: "string"
+                default: "Anniversary Gathering · Kannur"
+                required: false
+                hint: "Caption displayed directly beneath the photograph (e.g. Anniversary Gathering · Kannur)"
+              - label: "Interactive Link Label"
+                name: "imageLinkText"
+                widget: "string"
+                default: "View Celebration"
+                required: false
+                hint: "Arrow link text displayed beside the photo caption (e.g. View Celebration)"
+              - label: "Button Label"
+                name: "ctaLabel"
+                widget: "string"
+                hint: "Button text in the left text column (e.g. Explore the Anniversary Celebration)"
+              - label: "Button URL Link"
+                name: "ctaHref"
+                widget: "string"
+                hint: "Target page URL for the button and image card (e.g. /anniversary)"

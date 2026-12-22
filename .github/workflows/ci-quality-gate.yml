@@ -1,0 +1,45 @@
+name: CI Quality Gate
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gate:
+    name: Build, Verify & Lighthouse Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js (Node 24)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.18.0'
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Regression Tests
+        run: npm test
+
+      - name: Build Static Production Site
+        run: npm run build
+
+      - name: Run Deterministic Post-Build Integrity Verifier
+        run: npm run verify
+
+      - name: Run Lighthouse CI Audit
+        run: npx @lhci/cli@0.14.x autorun

@@ -1,0 +1,177 @@
+---
+export interface Props {
+  theme?: 'light' | 'dark';
+}
+const { theme = 'light' } = Astro.props;
+
+const navItems = [
+  { label: 'Home', href: '/' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Services', href: '/services' },
+  { label: 'About', href: '/about' },
+];
+---
+
+<header id="global-header" class={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-transparent py-5 group/header ${theme === 'dark' ? 'theme-dark' : ''}`} data-initial-theme={theme}>
+  <div class="max-w-screen-2xl mx-auto px-6 md:px-12 2xl:px-32 flex items-center justify-between">
+    
+    <!-- Logo -->
+    <a href="/" class="group flex items-center relative z-50 header-logo transition-opacity duration-500 hover:opacity-80" aria-label="Prime Homes Builders & Developers — Home">
+      <img src="/images/prime-homes-logo.svg" alt="Prime Homes Builders & Developers" class="block h-9 md:h-11 w-auto object-contain transition-all duration-500" />
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex items-center gap-8 lg:gap-12">
+      {navItems.map(item => (
+        <a 
+          href={item.href} 
+          class="text-[11px] font-semibold tracking-[0.2em] uppercase text-brand-primary hover:text-brand-primary/60 group-[.theme-dark]/header:text-brand-light group-[.theme-dark]/header:hover:text-brand-light/70 transition-colors duration-500 relative py-2"
+        >
+          {item.label}
+        </a>
+      ))}
+      <a 
+        href="/contact" 
+        class="ml-4 px-7 py-3 border border-brand-primary bg-transparent text-brand-primary hover:bg-brand-primary hover:text-brand-light group-[.theme-dark]/header:border-brand-light group-[.theme-dark]/header:text-brand-light group-[.theme-dark]/header:hover:bg-brand-light group-[.theme-dark]/header:hover:text-brand-primary text-[11px] font-semibold tracking-[0.2em] uppercase transition-colors duration-500 flex items-center gap-3 group"
+      >
+        Plan Your Home
+      </a>
+    </nav>
+
+    <!-- Mobile Menu Button -->
+    <button id="mobile-menu-btn" class="md:hidden flex flex-col gap-1.5 p-2 relative z-50" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="w-7 h-[1px] bg-brand-primary group-[.theme-dark]/header:bg-brand-light group-[.menu-open]/header:bg-brand-light block transition-all duration-300 header-icon"></span>
+      <span class="w-7 h-[1px] bg-brand-primary group-[.theme-dark]/header:bg-brand-light group-[.menu-open]/header:bg-brand-light block transition-all duration-300 header-icon"></span>
+    </button>
+  </div>
+
+</header>
+
+  <!-- Mobile Navigation overlay -->
+  <div id="mobile-menu" class="fixed inset-0 bg-brand-dark z-40 flex flex-col justify-center px-6 opacity-0 pointer-events-none transition-all duration-500 invisible" aria-hidden="true" role="dialog" aria-modal="true">
+    <nav class="flex flex-col gap-8 items-start">
+      {navItems.map(item => (
+        <a 
+          href={item.href} 
+          class="text-4xl font-serif text-brand-light hover:text-brand-accent transition-colors duration-300 mobile-menu-link"
+        >
+          {item.label}
+        </a>
+      ))}
+      <a 
+        href="/contact" 
+        class="mt-8 text-xs font-semibold tracking-[0.2em] uppercase text-brand-light/80 flex items-center gap-4 mobile-menu-link"
+      >
+        <span class="w-8 h-[1px] bg-brand-light/80"></span> Plan Your Home
+      </a>
+    </nav>
+  </div>
+
+<script>
+  const header = document.getElementById('global-header');
+  const icons = document.querySelectorAll('.header-icon');
+  
+  // Scroll behavior for transparent header
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      header?.classList.add('bg-brand-light/95', 'backdrop-blur-sm', 'py-3', 'border-b', 'border-brand-border');
+      header?.classList.remove('bg-transparent', 'py-5', 'theme-dark');
+    } else {
+      header?.classList.remove('bg-brand-light/95', 'backdrop-blur-sm', 'py-3', 'border-b', 'border-brand-border');
+      header?.classList.add('bg-transparent', 'py-5');
+      if (header?.getAttribute('data-initial-theme') === 'dark') {
+        header?.classList.add('theme-dark');
+      }
+    }
+  });
+
+  // Mobile menu toggle
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const logo = document.querySelector('.header-logo');
+  const whatsappCta = document.getElementById('whatsapp-cta');
+  const focusableElements = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
+  function openMenu() {
+    btn?.setAttribute('aria-expanded', 'true');
+    menu?.setAttribute('aria-hidden', 'false');
+    menu?.classList.remove('opacity-0', 'pointer-events-none', 'invisible');
+    menu?.classList.add('opacity-100', 'pointer-events-auto');
+    document.body.style.overflow = 'hidden';
+    
+    header?.classList.add('menu-open');
+    logo?.classList.add('filter', 'invert', 'brightness-0');
+    whatsappCta?.classList.add('opacity-0', 'pointer-events-none');
+    
+    if (icons.length === 2) {
+      (icons[0] as HTMLElement).style.transform = 'translateY(3px) rotate(45deg)';
+      (icons[1] as HTMLElement).style.transform = 'translateY(-4px) rotate(-45deg)';
+    }
+
+    // Focus trap setup
+    const focusableContent = menu?.querySelectorAll(focusableElements);
+    if (focusableContent && focusableContent.length > 0) {
+      (focusableContent[0] as HTMLElement).focus();
+    }
+    
+    document.addEventListener('keydown', handleKeydown);
+  }
+
+  function closeMenu() {
+    btn?.setAttribute('aria-expanded', 'false');
+    menu?.setAttribute('aria-hidden', 'true');
+    menu?.classList.add('opacity-0', 'pointer-events-none', 'invisible');
+    menu?.classList.remove('opacity-100', 'pointer-events-auto');
+    document.body.style.overflow = '';
+    
+    header?.classList.remove('menu-open');
+    logo?.classList.remove('filter', 'invert', 'brightness-0');
+    whatsappCta?.classList.remove('opacity-0', 'pointer-events-none');
+    
+    if (icons.length === 2) {
+      (icons[0] as HTMLElement).style.transform = 'none';
+      (icons[1] as HTMLElement).style.transform = 'none';
+    }
+
+    btn?.focus();
+    document.removeEventListener('keydown', handleKeydown);
+  }
+
+  function handleKeydown(e: KeyboardEvent) {
+    if (e.key === 'Escape') {
+      closeMenu();
+      return;
+    }
+    
+    if (e.key === 'Tab' && menu) {
+      const focusableContent = menu.querySelectorAll(focusableElements);
+      const firstFocusable = focusableContent[0] as HTMLElement;
+      const lastFocusable = focusableContent[focusableContent.length - 1] as HTMLElement;
+      
+      // If we're leaving the menu (shift+tab on first, or tab on last), trap focus
+      if (e.shiftKey) {
+        if (document.activeElement === firstFocusable || document.activeElement === btn) {
+          lastFocusable.focus();
+          e.preventDefault();
+        }
+      } else {
+        if (document.activeElement === lastFocusable) {
+          firstFocusable.focus();
+          e.preventDefault();
+        } else if (document.activeElement === btn) {
+          firstFocusable.focus();
+          e.preventDefault();
+        }
+      }
+    }
+  }
+
+  btn?.addEventListener('click', () => {
+    const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+    if (!isExpanded) {
+      openMenu();
+    } else {
+      closeMenu();
+    }
+  });
+</script>

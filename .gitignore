@@ -1,0 +1,53 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# environment variables
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+.vscode/
+
+# AI Agent Context
+.agent/
+.agents/
+skills-lock.json
+
+# Temporary audit, QA, and local client artifacts
+lighthouse.json
+.lighthouseci/
+scratch/
+test-fixtures/
+10th_Anniversary_Redesign/
+/*.pdf
+/*.pptx
+/*Contact_Sheet*
+/*_QA.md
+/visual_audit.md
+GIT_STATUS.txt
+PROJECT_TREE.txt
+walkthrough.md
+/diagnose_*.cjs
+/homepage.html
+/live-*.html
+/live.css
+/production-*.html

@@ -1,0 +1,264 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PlaceholderImage from '../../components/ui/PlaceholderImage.astro';
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import { getNextProject, sortProjects } from '../../utils/projects';
+
+export async function getStaticPaths() {
+  const allProjects = sortProjects(await getCollection('projects'));
+  return allProjects.map((project) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      nextProject: getNextProject(allProjects, project.id),
+    },
+  }));
+}
+
+const { project, nextProject } = Astro.props;
+const { Content } = await render(project);
+const hasGallery = project.data.gallery && project.data.gallery.length > 0;
+
+const serviceMap: Record<string, { title: string; href?: string }> = {
+  'design-planning': { title: 'Design & Planning', href: '/services/design-planning' },
+  'residential': { title: 'Residential Construction' },
+  'commercial': { title: 'Commercial & Multi-Storied' },
+  'turnkey': { title: 'End-to-End Delivery' },
+};
+
+const relatedServiceInfo = project.data.relatedService
+  ? serviceMap[project.data.relatedService] || null
+  : null;
+
+const validScope = project.data.scope
+  ? project.data.scope.map((s) => s?.trim()).filter((s): s is string => Boolean(s && s.length > 0))
+  : [];
+const hasScope = validScope.length > 0;
+
+const validStats = project.data.stats
+  ? project.data.stats
+      .map((s) => ({ label: s.label?.trim() ?? '', value: s.value?.trim() ?? '' }))
+      .filter((s) => s.label.length > 0 && s.value.length > 0)
+  : [];
+const hasStats = validStats.length > 0;
+---
+
+<Layout 
+  title={project.data.title}
+  description={project.data.description || `${project.data.title} - A ${project.data.sector} project by Prime Homes located in ${project.data.location}.`}
+  image={project.data.coverImage}
+>
+
+  <!-- Header Clearance Spacer: Uses exact header structural dimensions (py-5 + h-9 md:h-11) as source of truth -->
+  <div class="w-full py-5 invisible pointer-events-none" aria-hidden="true">
+    <div class="h-9 md:h-11"></div>
+  </div>
+
+  <!-- HERO — Full-bleed cinematic image with overlay title -->
+  <section class="relative h-[85vh] md:h-[90vh] overflow-hidden">
+    <!-- Image with Ken Burns -->
+    <div class="absolute inset-0 img-reveal">
+      {project.data.coverImage ? (
+        <Image 
+          src={project.data.coverImage} 
+          alt={project.data.title} 
+          class="w-full h-full object-cover ken-burns" 
+          widths={[400, 640, 768, 1024, 1440, 1920]}
+          sizes="100vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      ) : (
+        <PlaceholderImage height="100%" text={`[${project.data.title.toUpperCase()}]`} className="w-full h-full object-cover" loading="eager" />
+      )}
+    </div>
+    <!-- Gradient overlay for text legibility -->
+    <div class="absolute inset-0 bg-gradient-to-t from-brand-primary/80 via-brand-primary/20 to-transparent pointer-events-none"></div>
+
+    <!-- Title lockup at bottom of hero -->
+    <div class="absolute bottom-0 left-0 right-0 z-10 px-6 md:px-12 max-w-screen-2xl mx-auto pb-12 md:pb-16 reveal">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 lg:gap-12">
+        <div>
+          <p class="text-brand-accent text-[10px] font-bold tracking-[0.3em] uppercase mb-4 md:mb-5">{project.data.sector} &mdash; {project.data.year}</p>
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-brand-light leading-[1.05] text-balance max-w-3xl">
+            {project.data.title}
+          </h1>
+        </div>
+        <p class="text-sm text-brand-light/70 font-medium tracking-wide lg:text-right lg:pb-2 flex-shrink-0">
+          {project.data.location}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT DETAILS -->
+  <section class="py-20 md:py-32 bg-brand-light">
+    <div class="max-w-screen-2xl mx-auto px-6 md:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+
+        <!-- Metadata Column -->
+        <div class="lg:col-span-3 order-2 lg:order-1 reveal reveal-delay-200">
+          <div class="lg:sticky lg:top-32 space-y-8">
+            {project.data.client && (
+              <div class="border-t border-brand-border pt-5">
+                <h2 class="text-[10px] font-bold tracking-[0.25em] uppercase text-brand-secondary/60 mb-2">Client</h2>
+                <p class="text-brand-primary text-sm font-medium">{project.data.client}</p>
+              </div>
+            )}
+            <div class="border-t border-brand-border pt-5">
+              <h2 class="text-[10px] font-bold tracking-[0.25em] uppercase text-brand-secondary/60 mb-2">Location</h2>
+              <p class="text-brand-primary text-sm font-medium">{project.data.location}</p>
+            </div>
+            <div class="border-t border-brand-border pt-5">
+              <h2 class="text-[10px] font-bold tracking-[0.25em] uppercase text-brand-secondary/60 mb-2">Sector</h2>
+              <p class="text-brand-primary text-sm font-medium">{project.data.sector}</p>
+            </div>
+            <div class="border-t border-brand-border pt-5">
+              <h2 class="text-[10px] font-bold tracking-[0.25em] uppercase text-brand-secondary/60 mb-2">Completed</h2>
+              <p class="text-brand-primary text-sm font-medium">{project.data.year}</p>
+            </div>
+            {hasScope && (
+              <div class="border-t border-brand-border pt-5">
+                <h2 class="text-[10px] font-bold tracking-[0.25em] uppercase text-brand-secondary/60 mb-2">Scope of Work</h2>
+                <ul class="space-y-1.5">
+                  {validScope.map((item) => (
+                    <li class="text-brand-primary text-sm font-medium flex items-start gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-brand-accent/60 mt-1.5 flex-shrink-0" aria-hidden="true"></span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {relatedServiceInfo && (
+              <div class="border-t border-brand-border pt-5">
+                <h2 class="text-[10px] font-bold tracking-[0.25em] uppercase text-brand-secondary/60 mb-2">Related Service</h2>
+                {relatedServiceInfo.href ? (
+                  <a
+                    href={relatedServiceInfo.href}
+                    class="group inline-flex items-center gap-1.5 text-brand-primary hover:text-brand-accent text-sm font-medium transition-colors"
+                  >
+                    <span>{relatedServiceInfo.title}</span>
+                    <span class="transition-transform duration-300 group-hover:translate-x-0.5 text-xs" aria-hidden="true">→</span>
+                  </a>
+                ) : (
+                  <p class="text-brand-primary text-sm font-medium">{relatedServiceInfo.title}</p>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="lg:col-span-8 lg:col-start-5 order-1 lg:order-2 reveal reveal-delay-100">
+          <p class="text-2xl md:text-3xl font-serif font-light text-brand-primary leading-[1.45] mb-10 max-w-2xl text-balance">
+            {project.data.description}
+          </p>
+          {hasStats && (
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 py-8 my-10 border-y border-brand-border">
+              {validStats.map((stat) => (
+                <div>
+                  <p class="font-serif text-2xl lg:text-3xl font-bold text-brand-primary mb-1">
+                    {stat.value}
+                  </p>
+                  <p class="text-[10px] font-bold tracking-[0.2em] uppercase text-brand-secondary/70">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+          <div class="prose prose-lg prose-stone max-w-2xl prose-headings:font-serif prose-headings:text-brand-primary prose-p:text-brand-secondary prose-p:leading-relaxed">
+            <Content />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY (only if images exist) -->
+  {hasGallery && (
+    <section class="pb-24 md:pb-32 bg-brand-light">
+      <div class="max-w-screen-2xl mx-auto px-6 md:px-12">
+        <div class="space-y-6 md:space-y-8">
+          {project.data.gallery.map((img, i) => {
+            const isLead = i === 0 || i % 3 === 0;
+            const typeObj = project.data.imageTypes?.find(t => t[`gallery_${i + 1}`]);
+            const imageType = typeObj ? typeObj[`gallery_${i + 1}`] : '';
+            const isWide = imageType === 'WIDE';
+
+            return (
+              <div class={`reveal reveal-delay-${Math.min(i + 1, 3) * 100} ${!isLead && !isWide ? 'lg:w-10/12' : ''} ${i % 2 !== 0 && !isLead && !isWide ? 'lg:ml-auto' : ''}`}>
+                <div class="overflow-hidden">
+                  <Image
+                    src={img}
+                    alt={`${project.data.title} — ${i + 1}`}
+                    class={`w-full transition-transform duration-700 hover:scale-[1.02] ${isWide ? 'h-auto object-contain' : (isLead ? 'aspect-[16/9] object-cover' : 'aspect-[4/3] object-cover')}`}
+                    widths={[400, 640, 800, 1024, 1376]}
+                    sizes={isLead || isWide ? '(max-width: 1536px) 100vw, 1536px' : '(max-width: 1024px) 100vw, 83vw'}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- NEXT PROJECT — Immersive teaser -->
+  {nextProject && (
+  <section class="relative min-h-[60vh] md:min-h-[70vh] flex items-center justify-center overflow-hidden group">
+    <a href={`/projects/${nextProject.id}`} class="absolute inset-0 z-10 block" aria-label={`View next project: ${nextProject.data.title}`}></a>
+    
+    <!-- Background cover image of next project -->
+    <div class="absolute inset-0">
+      {nextProject.data.coverImage ? (
+        <Image
+          src={nextProject.data.coverImage}
+          alt=""
+          class="w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-[1.5s] ease-out"
+          widths={[400, 640, 800, 1024, 1440]}
+          sizes="100vw"
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <div class="w-full h-full bg-brand-primary"></div>
+      )}
+      <div class="absolute inset-0 bg-brand-primary/60 group-hover:bg-brand-primary/50 transition-colors duration-700"></div>
+    </div>
+    
+    <!-- Content overlay -->
+    <div class="relative z-20 text-center px-6 py-24 md:py-32 pointer-events-none reveal">
+      <p class="text-brand-accent text-[10px] font-bold tracking-[0.3em] uppercase mb-6 md:mb-8">Next Project</p>
+      <h2 class="text-fluid-1 font-serif font-bold text-brand-light mb-4 group-hover:text-brand-accent transition-colors duration-500 text-balance">
+        {nextProject.data.title}
+      </h2>
+      <p class="text-sm text-brand-light/50 font-medium tracking-wide mb-10 md:mb-14">
+        {nextProject.data.location} &mdash; {nextProject.data.year}
+      </p>
+      <span class="inline-flex items-center gap-4 text-brand-light/50 text-[10px] font-bold tracking-[0.3em] uppercase group-hover:text-brand-light transition-colors duration-500">
+        <span class="w-8 h-[1px] bg-current group-hover:w-14 transition-all duration-700"></span>
+        View Project
+        <span class="w-8 h-[1px] bg-current group-hover:w-14 transition-all duration-700"></span>
+      </span>
+    </div>
+  </section>
+  )}
+
+  <!-- Return to Portfolio -->
+  <div class="bg-brand-primary border-t border-brand-light/10 py-6 text-center">
+    <a href="/projects" class="inline-flex items-center gap-4 text-brand-light/30 text-[10px] font-bold tracking-[0.25em] uppercase hover:text-brand-light transition-colors duration-300">
+      <span class="w-6 h-[1px] bg-current"></span>
+      Return to Portfolio
+    </a>
+  </div>
+
+</Layout>
+
+

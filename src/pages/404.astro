@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout 
+  title="Page Not Found"
+  description="The page you are looking for could not be found."
+  noindex={true}
+>
+  <section class="min-h-[80vh] flex flex-col justify-center items-center text-center px-6 reveal">
+    <p class="text-brand-accent text-xs font-bold tracking-[0.3em] uppercase mb-8">Error 404</p>
+    <h1 class="text-5xl md:text-7xl font-serif font-bold text-brand-primary mb-8 text-balance">
+      Page not found.
+    </h1>
+    <p class="text-xl text-brand-secondary leading-relaxed max-w-md mb-12">
+      The requested URL was not found on this server. It might have been moved or deleted.
+    </p>
+    <a href="/" class="group relative px-10 py-5 border border-brand-primary/20 text-brand-primary text-[10px] font-bold tracking-[0.2em] uppercase hover:bg-brand-primary hover:text-brand-light transition-all duration-700 overflow-hidden">
+      <span class="relative z-10 transition-colors duration-500">Return to Home</span>
+    </a>
+  </section>
+</Layout>

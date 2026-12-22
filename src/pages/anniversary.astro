@@ -1,0 +1,334 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+
+import img1 from '../assets/10th anniversary/1.jpeg';
+import img2 from '../assets/10th anniversary/2.jpeg';
+import img3 from '../assets/10th anniversary/3.jpeg';
+import img4 from '../assets/10th anniversary/4.jpeg';
+import img5 from '../assets/10th anniversary/5.jpeg';
+import img6 from '../assets/10th anniversary/6.jpeg';
+import img7 from '../assets/10th anniversary/7.jpeg';
+import img8 from '../assets/10th anniversary/8.jpeg';
+import img9 from '../assets/10th anniversary/9.jpeg';
+import img10 from '../assets/10th anniversary/10.jpeg';
+import img11 from '../assets/10th-anniversary-processed/11.jpeg';
+import img12 from '../assets/10th anniversary/12.jpeg';
+---
+
+<Layout
+  title="10th Anniversary | A Decade of Trust"
+  description="Celebrating ten years of building relationships and expressing gratitude to the customers, beneficiaries, and well-wishers of Prime Homes in Kannur, Kerala."
+  headerTheme="light"
+>
+  <!-- ========================================================
+       SECTION A — THE MILESTONE
+       ======================================================== -->
+  <section class="pt-48 pb-16 md:pt-56 md:pb-24 px-6 md:px-12 max-w-screen-2xl mx-auto">
+    <div class="max-w-4xl reveal">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-6">
+        <span class="w-8 h-[1px] bg-brand-accent hidden sm:inline-block"></span>
+        <span class="text-brand-accent text-[11px] sm:text-xs font-bold tracking-[0.2em] sm:tracking-[0.25em] uppercase">
+          A Brand Milestone · 2016 – 2026
+        </span>
+        <span class="text-brand-secondary/40 text-xs hidden sm:inline">|</span>
+        <span class="text-brand-secondary text-[11px] sm:text-xs font-semibold tracking-[0.18em] sm:tracking-[0.2em] uppercase">
+          10 Years of Trust
+        </span>
+      </div>
+
+      <h1 class="text-fluid-2 font-serif font-bold text-brand-primary leading-[1.08] tracking-tight mb-8 text-balance">
+        Ten Years of Building Relationships.<br/>
+        <span class="italic font-light text-brand-secondary">A Celebration of Trust.</span>
+      </h1>
+
+      <div class="space-y-4 max-w-3xl text-lg md:text-2xl text-brand-secondary font-light leading-relaxed">
+        <p>
+          Ten years represent more than a milestone in business. They represent the relationships, confidence, and shared experiences that shape a journey.
+        </p>
+        <p class="text-base md:text-lg text-brand-secondary/90 leading-relaxed font-light">
+          In October 2026, Prime Homes came together with its customers and well-wishers in Kannur to celebrate a decade of trust and express gratitude to those who have been part of the journey.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lead Photograph (Photo 10 as Hero Anchor) -->
+  <section class="pb-28 md:pb-36 px-6 md:px-12 max-w-screen-2xl mx-auto">
+    <div class="reveal">
+      <div class="relative overflow-hidden bg-brand-border/20 border border-brand-border/40">
+        <Image
+          src={img10}
+          alt="Prime Homes co-founders Er. Sumathi M and Nithin K on stage with an attendee during the 10th Anniversary gathering in Kannur"
+          class="w-full h-auto aspect-[3/2] object-cover object-center"
+          widths={[400, 640, 800, 1024, 1440, 1600]}
+          sizes="(max-width: 1536px) 100vw, 1536px"
+          loading="eager"
+          fetchpriority="high"
+          quality={90}
+        />
+      </div>
+      <div class="mt-4 flex flex-col sm:flex-row justify-between items-start sm:items-center text-xs tracking-[0.18em] uppercase font-semibold text-brand-secondary/80 gap-2">
+        <span>Commemorative Presentation · Stage Interaction</span>
+        <span>Prime Homes 10th Anniversary Gathering · Kannur, Kerala</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       SECTION B — THE CELEBRATION (Photo Essay)
+       ======================================================== -->
+  <section class="py-24 md:py-32 px-6 md:px-12 max-w-screen-2xl mx-auto border-t border-brand-border/40">
+    <div class="max-w-3xl mb-16 md:mb-24 reveal">
+      <h2 class="text-xs font-bold tracking-[0.25em] uppercase text-brand-secondary mb-4 flex items-center gap-3">
+        <span class="w-6 h-[1px] bg-brand-secondary/50"></span>
+        Anniversary Gathering
+      </h2>
+      <h3 class="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-brand-primary leading-tight text-balance">
+        Moments from the Celebration
+      </h3>
+      <p class="mt-6 text-base md:text-lg text-brand-secondary font-light leading-relaxed">
+        The photographs capture the owners of Prime Homes presenting commemorative mementos to customers and beneficiaries during the anniversary gathering, celebrating a decade of shared trust on the same stage.
+      </p>
+    </div>
+
+    <!-- Movement 1: Asymmetrical Presentation Pair (Photos 3 & 2) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start mb-20 md:mb-32">
+      <!-- Photo 3: 7 columns on desktop, full width on mobile -->
+      <div class="lg:col-span-7 flex flex-col gap-3 reveal">
+        <div class="overflow-hidden bg-brand-border/20 border border-brand-border/30">
+          <Image
+            src={img3}
+            alt="Er. Sumathi M and Nithin K presenting the anniversary memento to customers on stage"
+            class="w-full h-auto aspect-[3/2] object-cover"
+            widths={[400, 640, 800, 1024]}
+            sizes="(max-width: 1024px) 100vw, 58vw"
+            quality={90}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+
+      <!-- Photo 2: 5 columns on desktop, full width on mobile -->
+      <div class="lg:col-span-5 flex flex-col gap-3 reveal reveal-delay-100 lg:mt-16">
+        <div class="overflow-hidden bg-brand-border/20 border border-brand-border/30">
+          <Image
+            src={img2}
+            alt="Commemorative memento presentation on stage during the anniversary ceremony"
+            class="w-full h-auto aspect-[3/2] object-cover"
+            widths={[400, 640, 800]}
+            sizes="(max-width: 1024px) 100vw, 42vw"
+            quality={90}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Movement 2: Stage Presentations Triptych (Photos 5, 7, 8) -->
+    <!-- On mobile: clean 1-column sequence. On tablet: 2-column. On desktop: 3-column. -->
+    <div class="mb-20 md:mb-32">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+        <!-- Photo 5 -->
+        <div class="flex flex-col gap-3 reveal reveal-delay-100">
+          <div class="overflow-hidden bg-brand-border/20 border border-brand-border/30">
+            <Image
+              src={img5}
+              alt="Anniversary gathering stage interaction with Prime Homes leadership"
+              class="w-full h-auto aspect-[3/2] object-cover"
+              widths={[400, 600, 800]}
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              quality={90}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <!-- Photo 7 -->
+        <div class="flex flex-col gap-3 reveal reveal-delay-200">
+          <div class="overflow-hidden bg-brand-border/20 border border-brand-border/30">
+            <Image
+              src={img7}
+              alt="Attendees and Prime Homes founders during the anniversary gathering"
+              class="w-full h-auto aspect-[3/2] object-cover"
+              widths={[400, 600, 800]}
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              quality={90}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <!-- Photo 8 (In its verified gallery placement) -->
+        <div class="flex flex-col gap-3 reveal reveal-delay-300 md:col-span-2 lg:col-span-1">
+          <div class="overflow-hidden bg-brand-border/20 border border-brand-border/30">
+            <Image
+              src={img8}
+              alt="Prime Homes co-founders Er. Sumathi M and Nithin K presenting a commemorative memento to a customer"
+              class="w-full h-auto aspect-[3/2] object-cover"
+              widths={[400, 600, 800]}
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 100vw, 33vw"
+              quality={90}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Movement 3: Presentations & Detail Crop (Photos 9, 6, 4, 12, 11) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start mb-20 md:mb-32">
+      <!-- Left Column: Photos 9 & 6 -->
+      <div class="lg:col-span-7 flex flex-col gap-10 md:gap-14">
+        <!-- Photo 9 -->
+        <div class="flex flex-col gap-3 reveal">
+          <div class="overflow-hidden bg-brand-border/20 border border-brand-border/30">
+            <Image
+              src={img9}
+              alt="Er. Sumathi M and Nithin K presenting a commemorative memento"
+              class="w-full h-auto aspect-[3/2] object-cover"
+              widths={[400, 640, 800, 1024]}
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              quality={90}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <!-- Photo 6 -->
+        <div class="flex flex-col gap-3 reveal reveal-delay-100">
+          <div class="overflow-hidden bg-brand-border/20 border border-brand-border/30">
+            <Image
+              src={img6}
+              alt="Commemorative memento presentation on stage in Kannur"
+              class="w-full h-auto aspect-[3/2] object-cover"
+              widths={[400, 640, 800, 1024]}
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              quality={90}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Photos 4, 12 & 11 -->
+      <div class="lg:col-span-5 flex flex-col gap-10 md:gap-14 lg:mt-2">
+        <!-- Photo 4 -->
+        <div class="flex flex-col gap-3 reveal reveal-delay-100">
+          <div class="overflow-hidden bg-brand-border/20 border border-brand-border/30">
+            <Image
+              src={img4}
+              alt="Stage presentation honoring a customer with a commemorative trophy"
+              class="w-full h-auto aspect-[3/2] object-cover"
+              widths={[400, 640, 800]}
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              quality={90}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <!-- Photo 12 -->
+        <div class="flex flex-col gap-3 reveal reveal-delay-150">
+          <div class="overflow-hidden bg-brand-border/20 border border-brand-border/30">
+            <Image
+              src={img12}
+              alt="Er. Sumathi M and Nithin K presenting the commemorative memento to a homeowner during the anniversary ceremony in Kannur"
+              class="w-full h-auto aspect-[3/2] object-cover"
+              widths={[400, 640, 800]}
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              quality={90}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <!-- Photo 11: Deliberate Detail Crop of the Memento & Handshake -->
+        <div class="flex flex-col gap-3 reveal reveal-delay-200">
+          <div class="overflow-hidden bg-brand-border/20 border border-brand-border/40 relative group">
+            <Image
+              src={img11}
+              alt="Detail of the 10 Years of Trust commemorative memento and presentation handshake"
+              class="w-full h-auto aspect-[3/2] object-cover group-hover:scale-[1.02] transition-transform duration-700 ease-out"
+              widths={[300, 450, 600]}
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              quality={95}
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="absolute inset-0 bg-brand-primary/5 pointer-events-none"></div>
+          </div>
+          <div class="flex justify-between items-baseline text-xs tracking-[0.18em] uppercase font-bold text-brand-secondary/90 pt-1">
+            <span>Detail: Commemorative Memento</span>
+            <span class="text-brand-secondary/60">10 Years of Trust</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Movement 4: Stage Gathering Finale (Photo 1) -->
+    <div class="max-w-5xl mx-auto reveal">
+      <div class="overflow-hidden bg-brand-border/20 border border-brand-border/40">
+        <Image
+          src={img1}
+          alt="Prime Homes 10th Anniversary stage gathering in Kannur with co-founders and attendees"
+          class="w-full h-auto aspect-[3/2] object-cover"
+          widths={[400, 640, 800, 1024, 1280]}
+          sizes="(max-width: 1280px) 100vw, 1280px"
+          quality={90}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="mt-4 flex flex-col sm:flex-row justify-between items-start sm:items-center text-xs tracking-[0.18em] uppercase font-semibold text-brand-secondary/80 gap-2">
+        <span>Prime Homes 10th Anniversary Gathering</span>
+        <span>October 2026 · Kannur, Kerala</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       SECTION C — GRATITUDE
+       ======================================================== -->
+  <section class="py-24 md:py-36 px-6 md:px-12 max-w-screen-2xl mx-auto border-t border-brand-border/40">
+    <div class="max-w-4xl mx-auto text-center mb-16 md:mb-20 reveal">
+      <p class="text-brand-accent text-xs font-bold tracking-[0.25em] uppercase mb-4">
+        Appreciation
+      </p>
+      <h2 class="text-3xl md:text-5xl lg:text-6xl font-serif font-bold text-brand-primary leading-[1.1] tracking-tight mb-8 text-balance">
+        Thank You for Being Part of Our Journey.
+      </h2>
+      <p class="text-base md:text-xl text-brand-secondary font-light leading-relaxed text-balance max-w-3xl mx-auto">
+        To every customer, beneficiary, and well-wisher who has been part of these ten years, thank you for your confidence and support. This milestone belongs to everyone who has contributed to the Prime Homes journey. We look forward to building many more meaningful relationships in the years ahead.
+      </p>
+    </div>
+
+    <!-- Navigation & Next Steps -->
+    <div class="pt-16 border-t border-brand-border/40 flex flex-col sm:flex-row items-center justify-between gap-8 reveal">
+      <a
+        href="/about"
+        class="group inline-flex items-center gap-4 text-xs font-semibold tracking-[0.2em] uppercase text-brand-secondary hover:text-brand-primary transition-colors duration-300 py-3"
+      >
+        <span class="transition-transform duration-300 group-hover:-translate-x-1">←</span>
+        Return to Our Story
+      </a>
+
+      <a
+        href="/contact"
+        class="group inline-flex items-center gap-4 px-8 py-4 border border-brand-primary bg-brand-primary text-brand-light hover:bg-transparent hover:text-brand-primary text-xs font-semibold tracking-[0.2em] uppercase transition-all duration-500"
+      >
+        <span>Discuss Your Project</span>
+        <span class="w-6 h-[1px] bg-brand-light group-hover:bg-brand-primary group-hover:w-10 transition-all duration-500"></span>
+      </a>
+    </div>
+  </section>
+</Layout>

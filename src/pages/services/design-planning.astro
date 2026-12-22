@@ -1,0 +1,152 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import { getCollection, getEntry } from 'astro:content';
+import heroImage from '../../assets/services/design-planning-hero.jpg';
+import { selectRelatedProject } from '../../utils/projects';
+
+// Resolve the preferred related project, falling back deterministically if renamed or deleted in CMS.
+const preferredProject = await getEntry('projects', 'residence-01');
+const allProjects = preferredProject ? [] : await getCollection('projects');
+const relatedProject = selectRelatedProject(preferredProject, allProjects, 'design-planning');
+---
+
+<Layout 
+  title="Design & Planning"
+  description="Our design process at Prime Homes merges contemporary architectural aesthetics with rigorous structural planning and Vaastu compliance."
+  image={heroImage}
+>
+  <!-- 1. Introduction -->
+  <section class="pt-48 pb-24 px-6 md:px-12 max-w-screen-2xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-end">
+      <div class="lg:col-span-8 lg:col-start-3 text-center reveal">
+        <p class="text-brand-accent text-xs font-bold tracking-[0.3em] uppercase mb-8">Capability</p>
+        <h1 class="text-5xl md:text-7xl font-serif font-bold text-brand-primary mb-12 text-balance leading-tight">
+          Design & Planning
+        </h1>
+        <p class="text-xl md:text-2xl text-brand-secondary leading-relaxed font-light text-balance mx-auto max-w-3xl">
+          We believe every great space begins with a thoughtful conversation. Our design process merges contemporary architectural aesthetics with rigorous structural planning and Vaastu compliance.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Primary Visual Asset -->
+  <section class="pb-24 md:pb-32 px-6 md:px-12 max-w-screen-2xl mx-auto reveal reveal-delay-100">
+    <div class="relative w-full aspect-[16/9] md:aspect-[2.35/1] overflow-hidden bg-brand-border/30">
+      <Image 
+        src={heroImage} 
+        alt="Prime Homes Design and Planning Architectural Study" 
+        class="w-full h-full object-cover"
+        widths={[400, 640, 768, 1024, 1440, 1920]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        quality={90}
+      />
+    </div>
+  </section>
+
+  <!-- 3. Capability Story -->
+  <section class="py-24 md:py-32 bg-brand-light text-brand-primary relative z-20">
+    <div class="max-w-screen-2xl mx-auto px-6 md:px-12 2xl:px-32">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 md:gap-24">
+        
+        <div class="lg:col-span-4 reveal">
+          <h2 class="text-[10px] font-bold tracking-[0.3em] uppercase text-brand-secondary mb-6">The Process</h2>
+          <h3 class="font-serif text-3xl md:text-4xl text-brand-primary leading-tight">
+            Precision before execution.
+          </h3>
+        </div>
+        
+        <div class="lg:col-span-6 lg:col-start-6 space-y-12 reveal reveal-delay-100">
+          <div class="editorial-rule pt-8">
+            <h4 class="font-serif text-2xl text-brand-primary mb-4">Architectural Vision</h4>
+            <p class="text-brand-secondary leading-relaxed text-lg font-light">
+              We translate your lifestyle aspirations into spatial realities. Before a single brick is laid, our studio develops comprehensive architectural blueprints, material palettes, and 3D visualizations. We ensure that natural light, airflow, and spatial flow are optimized for Kerala's unique climate.
+            </p>
+          </div>
+          
+          <div class="editorial-rule pt-8">
+            <h4 class="font-serif text-2xl text-brand-primary mb-4">Structural Integrity & Vaastu</h4>
+            <p class="text-brand-secondary leading-relaxed text-lg font-light">
+              Aesthetics must never compromise safety. Our engineering team works in lockstep with our architects to create structural designs that stand the test of time. For families who value tradition, we seamlessly integrate core Vaastu principles without sacrificing modern design language.
+            </p>
+          </div>
+          
+          <div class="editorial-rule pt-8">
+            <h4 class="font-serif text-2xl text-brand-primary mb-4">Transparent Estimation</h4>
+            <p class="text-brand-secondary leading-relaxed text-lg font-light">
+              We replace guesswork with exact math. Our planning phase concludes with a highly detailed, transparent cost estimation and project timeline. You will know exactly what goes into your home, ensuring total peace of mind before construction begins.
+            </p>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Editorial Project Connection -->
+  {relatedProject && (
+  <section class="py-32 px-6 md:px-12 max-w-screen-2xl mx-auto border-t border-brand-border/30">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-16 md:mb-24 reveal">
+      <div class="max-w-2xl">
+        <h2 class="text-[10px] font-bold tracking-[0.3em] uppercase text-brand-secondary mb-6">Applied Capability</h2>
+        <h3 class="text-3xl md:text-5xl font-serif font-light text-brand-primary leading-tight text-balance">
+          See this discipline expressed in our work.
+        </h3>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-center">
+      {relatedProject.data.coverImage && (
+        <div class="md:col-span-8 reveal reveal-delay-100">
+          <a href={`/projects/${relatedProject.id}`} class="group block overflow-hidden bg-brand-border/30 aspect-[4/3] relative">
+            <Image
+              src={relatedProject.data.coverImage}
+              alt={relatedProject.data.title}
+              class="w-full h-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]"
+              widths={[400, 640, 800, 1024, 1376]}
+              sizes="(max-width: 768px) 100vw, 66vw"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+        </div>
+      )}
+
+      <div class={`${relatedProject.data.coverImage ? 'md:col-span-4' : 'md:col-span-8 max-w-2xl'} reveal reveal-delay-200`}>
+        <p class="text-brand-accent text-xs font-bold tracking-[0.3em] uppercase mb-6">Featured Work</p>
+        <h4 class="font-serif text-3xl lg:text-4xl text-brand-primary mb-4 leading-snug">
+          {relatedProject.data.title}
+        </h4>
+        <div class="flex items-center gap-4 text-brand-secondary/60 text-[10px] font-bold tracking-[0.2em] uppercase mb-8">
+          <span>{relatedProject.data.location}</span>
+          <span class="w-4 h-[1px] bg-brand-border/60"></span>
+          <span>{relatedProject.data.sector}</span>
+        </div>
+        <p class="text-brand-secondary leading-relaxed mb-10 font-light">
+          An example of meticulous planning translating into a flawless architectural execution. This residence showcases our commitment to balancing modern design with structural precision.
+        </p>
+
+        <a href={`/projects/${relatedProject.id}`} class="inline-flex items-center gap-4 text-brand-primary text-[10px] font-bold tracking-[0.2em] uppercase hover:text-brand-accent transition-colors group">
+          <span class="w-12 h-[1px] bg-brand-primary group-hover:bg-brand-accent group-hover:w-16 transition-all duration-300"></span>
+          View Project
+        </a>
+      </div>
+    </div>
+  </section>
+  )}
+
+  <!-- 5. Quiet CTA -->
+  <section class="py-32 bg-brand-primary text-brand-light text-center">
+    <div class="max-w-screen-xl mx-auto px-6 reveal">
+      <h2 class="text-3xl md:text-5xl font-serif font-light mb-8 text-balance">
+        Ready to begin planning your home?
+      </h2>
+      <a href="/contact" class="inline-block mt-8 px-8 py-4 border border-brand-light/30 text-brand-light text-[11px] font-semibold tracking-[0.2em] uppercase hover:border-brand-light hover:bg-brand-light hover:text-brand-primary transition-all duration-500">
+        Discuss Your Project
+      </a>
+    </div>
+  </section>
+</Layout>
