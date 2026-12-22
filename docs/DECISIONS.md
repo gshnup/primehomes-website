@@ -1,35 +1,43 @@
-# Engineering Decisions & Lessons Learned
+# Engineering Decisions
 
-Curated Architectural Decision Records (ADRs) reflecting actual implemented choices and real trade-offs.
+Five choices that shaped how Prime Homes is built, edited, and operated.
 
-## ADR 1 — Static-First Site Generation (Astro 7)
-**Decision:** Deliver the marketing site and portfolio as pre-rendered static HTML using Astro 7 (`output: "static"`) with Tailwind CSS v4.  
-**Rationale:** Eliminates database latency, server maintenance, and most web attack surface while delivering fast loads on mobile networks. No client-side JS framework runtime is shipped (only three small inline scripts for reveals, header/mobile menu, and contact form handling).
+## 1. Static-first delivery with Astro and Tailwind
 
-## ADR 2 — Actual Typography & Editorial System
-**Decision:** Use **Cormorant Garamond** (display serif) paired with **Outfit** (UI/body sans) and a restrained warm-neutral palette (`#1C1B19`, `#6B655C`, `#8A1538`, `#FAF8F5`, `#1E1D1B`, `#DDD8CF`).  
-**Rationale:** Provides strong architectural editorial hierarchy with `display=swap` and `preconnect`. *(Corrects earlier draft documentation that listed Playfair Display + Inter.)*
+**Problem:** A local builder website needs to load fast on mobile connections, stay easy to maintain on a small budget, and avoid unnecessary operational overhead.
 
-## ADR 3 — Astro Content Layer + Zod Schemas
-**Decision:** Model `projects` and the `about` page as local Markdown/YAML collections validated at build time via `astro:content` and Zod (`src/content.config.ts`).  
-**Rationale:** Version-controls content alongside code, enforces structural integrity during builds, and prevents malformed CMS edits from silently breaking page templates.
+**Approach:** Build with Astro 7 (`output: "static"`), Tailwind CSS v4, and `sharp` WebP generation, hosted on Cloudflare Pages. Only three small inline scripts run on the client (scroll reveals, header/mobile menu, and contact form submission).
 
-## ADR 4 — Sveltia CMS with File-Relative Media Alignment
-**Decision:** Mount Sveltia CMS (`@0.271.2`) at `/admin`, mapping repo-root `media_folder` (`/src/assets/...`) to file-relative `public_folder` (`../../assets/...`) with `omit_empty_optional_fields: true`.  
-**Rationale:** Delivers a non-technical client editor interface with zero database or SaaS cost while ensuring both CMS thumbnail previews and Astro ESM `image()` imports resolve cleanly.
+**Why:** Removing a runtime server and database lowers cost, eliminates most web attack surface, and keeps page loads lightweight while giving full control over layout and typography (`Cormorant Garamond` and `Outfit`).
 
-## ADR 5 — Migrating from Pages Functions OAuth to Additions Worker
-**Decision:** Supersede initial self-hosted Cloudflare Pages Functions OAuth endpoints (`functions/api/*`) with Sveltia CMS Additions (`auth_type: additions` Cloudflare Worker).  
-**Rationale:** Hardening the callback endpoint (`f440d77`) worked well, but narrowing scope to `public_repo` failed on a private repository. Moving to the Additions Worker provided scoped editor accounts and clean Git attribution without issuing clients broad GitHub `repo` OAuth permissions. Legacy `functions/api/*` endpoints are removed in this snapshot.
+## 2. Sveltia CMS paired with Astro Content Collections
 
-## ADR 6 — Scoped `COOP: unsafe-none` Header
-**Decision:** Apply strict default security headers site-wide in `public/_headers` while scoping `Cross-Origin-Opener-Policy: unsafe-none` solely to `/admin/*`.  
-**Rationale:** Prevents browsers from severing the `window.opener` link needed by CMS popup authentication without weakening cross-origin isolation on public pages.
+**Problem:** A non-technical co-founder needed to add projects, reorder photos, and update company copy without editing code or paying for a SaaS CMS.
 
-## ADR 7 — Zero-Dependency Post-Build Verifier + CI Gate
-**Decision:** Pair a custom Node.js verifier (`scripts/verify-build.mjs`, `npm run verify`) with GitHub Actions (`ci-quality-gate.yml`) and Lighthouse CI (`.lighthouserc.json`).  
-**Rationale:** Catches missing artifacts, empty SEO metadata, and broken internal links/`srcset` assets automatically before release without introducing heavy test frameworks. In this snapshot, `verify-build.mjs` was hardened to reject empty directories and traversal paths, with built-in `node:test` coverage, and Lighthouse upload switched from public temporary storage to local `filesystem` output.
+**Approach:** Validate `projects` and `about` Markdown files with Zod schemas (`src/content.config.ts`) and mount Sveltia CMS at `/admin`. Set `media_folder` to the repo-root path (`/src/assets/...`) and `public_folder` to the file-relative path (`../../assets/...`), with `omit_empty_optional_fields: true`.
 
-## ADR 8 — Honest Separation of Delivered vs. Post-Delivery Remediation
-**Decision:** Keep the live client repository (`gshnup/primehomes`) private and publish from a sanitized snapshot that clearly distinguishes baseline `23903e1` facts from subsequent pre-release hardening (SRI, escaped CMS text, deterministic project fallback helpers, responsive image tweaks, dead draft cleanup).  
-**Rationale:** Preserves technical credibility and avoids misrepresenting unpublished changes or client-private operational details as deployed production behavior.
+**Why:** Keeping content in Git versions every edit alongside code and fails the build if required fields break. Aligning repo-root uploads with file-relative links was necessary so Sveltia thumbnail previews and Astro ESM `image()` imports both resolve cleanly.
+
+## 3. External Additions Worker instead of self-hosted OAuth
+
+**Problem:** Initial self-hosted Cloudflare Pages Functions OAuth bridged GitHub popups, and callback hardening worked well, but narrowing scope to `public_repo` failed against the private repository. Giving a client a classic `repo` token grants far more access than editing a website requires.
+
+**Approach:** Move CMS login to Sveltia CMS Additions (`auth_type: additions`) backed by an external Cloudflare Worker, and drop the unused `functions/api/*` endpoints from this repository.
+
+**Why:** Scopes editor authentication separately from personal GitHub accounts and avoids maintaining custom OAuth callback code inside the site repository.
+
+## 4. Scoped `COOP: unsafe-none` for `/admin/*`
+
+**Problem:** Strict cross-origin opener isolation breaks popup-based `window.opener` messaging used during CMS sign-in.
+
+**Approach:** Keep default headers site-wide in `public/_headers` and apply `Cross-Origin-Opener-Policy: unsafe-none` only under `/admin/*` (alongside `noindex, nofollow` and `no-store`).
+
+**Why:** Fixes CMS authentication without weakening isolation on the public site.
+
+## 5. Zero-dependency build verifier and deterministic project helpers
+
+**Problem:** Broken internal links, missing SEO tags, or a client deleting a hardcoded project slug in the CMS could quietly break production builds.
+
+**Approach:** Pair a custom Node script (`scripts/verify-build.mjs`) and `node:test` suites with GitHub Actions and Lighthouse CI. Add `src/utils/projects.ts` for consistent sorting, cyclic Next Project links, and fallback selection on `/services/design-planning`.
+
+**Why:** Catches real regressions before deploy with zero extra runtime dependencies or heavy browser-test infrastructure.

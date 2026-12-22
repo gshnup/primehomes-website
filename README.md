@@ -1,189 +1,132 @@
-# Prime Homes
+# Prime Homes Website
 
-End-to-end engineering and production delivery of a real commercial website, project portfolio, and Git-backed editorial CMS for **Prime Homes Builders & Developers** (Kannur, Kerala, India).
+Commercial website, project portfolio, and Git-backed CMS built for Prime Homes Builders & Developers in Kannur, Kerala.
 
-> **Portfolio Showcase Notice:** This sanitized public showcase documents a completed, live commercial client engagement (`primehomesknr.com`, production baseline `23903e1`) authorized by Prime Homes for portfolio presentation while keeping the original client repository private. Individual homeowner entries, business contact values, and live CMS authentication configs are sanitized. See [Ownership & Attribution](#11-ownership--attribution) and [PUBLICATION_MANIFEST.md](PUBLICATION_MANIFEST.md).
+Live site: [primehomesknr.com](https://primehomesknr.com) (personal contacts, homeowner names, and live CMS authentication settings are sanitized in this public repository; see [NOTICE.md](NOTICE.md)).
 
----
+![Prime Homes homepage on desktop](docs/screenshots/homepage-desktop.png)
 
-## 01. Visual Preview
-
-![Prime Homes Homepage — Desktop](docs/screenshots/homepage-desktop.png)
-
-> *Genuine captures from the sanitized showcase snapshot (`main`) and the client's authenticated Sveltia CMS (`Platinum Villas` editor with browser chrome cropped). Zero homeowner entries, tokens, or live Worker endpoints appear.*
-
-| Mobile (`390x844`) | Portfolio Grid (`/projects`) |
+| Mobile (`390x844`) | Projects Portfolio (`/projects`) |
 | :---: | :---: |
-| <img src="docs/screenshots/homepage-mobile.png" alt="Prime Homes Homepage — Mobile" width="240" /> | ![Prime Homes Portfolio Grid](docs/screenshots/projects-grid.png) |
+| <img src="docs/screenshots/homepage-mobile.png" alt="Prime Homes homepage on a mobile viewport" width="220" /> | ![Prime Homes projects portfolio grid](docs/screenshots/projects-grid.png) |
 
-| Project Case Study (`/projects/platinum-villas`) | About Page (`/about`) |
+| Project Detail (`/projects/platinum-villas`) | About Page (`/about`) |
 | :---: | :---: |
-| ![Platinum Villas Case Study](docs/screenshots/project-detail.png) | ![Prime Homes About Page](docs/screenshots/about-page.png) |
+| ![Platinum Villas project detail page](docs/screenshots/project-detail.png) | ![Prime Homes about page](docs/screenshots/about-page.png) |
 
-| Editorial CMS (Authenticated `Platinum Villas` Editor, Browser Chrome Cropped) |
-| :---: |
-| ![Authenticated Sveltia CMS Editor and Live Preview](docs/screenshots/cms-engineering.png) |
-| *Real capture from the client's authenticated Sveltia CMS workspace (`Platinum Villas` only — zero homeowner entries, browser bar/profile cropped; public showcase uses sanitized placeholder config and does not connect to the live CMS).* |
+![Sveltia CMS split-pane editor for Platinum Villas](docs/screenshots/cms-engineering.png)
 
-**Core Stack:** Astro `7.2.10` · Tailwind CSS `4.3.3` · TypeScript · Sveltia CMS `@0.271.2` · Cloudflare Pages · GitHub Actions · Lighthouse CI
+*Screenshots of the site come from a local static build with placeholder data. The CMS image is cropped from the live Sveltia editor for Platinum Villas; this public repository uses placeholder CMS config and does not connect to the client's backend.*
 
----
+## Overview
 
-## 02. Project Overview
+Prime Homes is a residential and commercial builder in Kannur with over a decade of work and 60+ delivered homes. They needed a fast, mobile-first website to showcase completed projects, collect inquiries reliably, and let a non-technical co-founder update projects and company copy without running a database or paying for a SaaS CMS.
 
-Prime Homes Builders & Developers is an established residential and commercial construction firm in Kannur with more than a decade of delivery (`60+` homes). The business needed a credible, fast, mobile-first website that:
+I handled the project end to end from September to November 2026: frontend architecture, responsive UI, content modeling, Sveltia CMS integration, Cloudflare Pages hosting, CI checks, security fixes, client onboarding, and post-launch updates.
 
-- Presents completed residential and commercial work with editorial clarity.
-- Generates enquiries reliably for local families and NRI clients without heavy client-side frameworks.
-- Allows a non-technical co-founder to update project entries, completion years, and company story independently — without a database or recurring CMS SaaS subscription.
-- Operates with reproducible builds, automated quality checks, and safe Git-backed content updates.
+## Website Features
 
-I owned the project end to end across design implementation, frontend architecture, CMS engineering, cloud hosting setup, automated verification, security hardening, client onboarding, and post-launch delivery (September–November 2026; 49 commits across 3 merged pull requests on the original private production repository).
+- **Homepage (`/`):** Hero with project imagery and CTAs, company proof points, four-step build process (`Consult`, `Design`, `Build`, `Deliver`), and featured projects.
+- **Projects (`/projects`, `/projects/[slug]`):** Responsive editorial grid of 11 residential and commercial entries, plus individual case-study pages with a Ken Burns hero, metadata rail, stats, Markdown narrative, gallery layout (`WIDE` flag support), and cyclic Next Project navigation.
+- **Services (`/services`, `/services/design-planning`):** Overview of four core services and a dedicated Design & Planning page linked to a project entry.
+- **About, Team & Anniversary (`/about`, `/team`, `/anniversary`):** CMS-managed company story, leadership profiles, and values, plus a 10-photo team showcase and a 12-photo 10th-anniversary gallery.
+- **Contact (`/contact`):** Web3Forms inquiry form with native HTML `POST` fallback, async `fetch` state handling, validation, honeypot (`botcheck`), `aria-live` error feedback, and Google Maps link.
+- **Navigation & Utilities:** Scroll-aware light/dark header, focus-trapped mobile dialog (`Escape` support), floating WhatsApp link, branded `404`, and `/certifications` redirect to `/about`.
+- **Admin (`/admin`):** Sveltia CMS interface for editing projects and the About page.
 
----
+## Engineering Contributions
 
-## 03. Product Features
+- **Frontend & UI:** Built a static-first Astro and Tailwind CSS site in strict TypeScript using modular layouts, fluid `clamp()` typography (`Cormorant Garamond` and `Outfit`), build-time WebP generation via `sharp`, responsive `srcset` sizing, and `prefers-reduced-motion` support.
+- **CMS & Content Modeling:** Moved company copy into Zod-validated Astro Content Collections (`src/content.config.ts`) and wired Sveltia CMS (`@0.271.2`) directly to those Markdown files with editor-friendly labels, filters, upload limits, and slugified filenames.
+- **Cloud & DevOps:** Hosted on Cloudflare Pages with Git feature branches and pull requests, edge caching and security headers (`public/_headers`), a GitHub Actions quality gate, a zero-dependency build verifier (`scripts/verify-build.mjs`), built-in Node regression tests, and Lighthouse CI.
+- **Security & Performance:** Hardened OAuth popup handling before switching to an external Additions Worker, scoped `COOP: unsafe-none` to `/admin/*`, added SHA-384 Subresource Integrity to the CMS entry bundle, replaced raw `set:html` on plain-text About fields with escaped interpolation, and trimmed oversized mobile image payloads.
+- **Delivery & Operations:** Managed launch, custom domain cutover, SEO/mobile fixes, client CMS onboarding, and ongoing content updates.
 
-- **Homepage (`/`):** Full-bleed hero with Ken Burns motion, business proof metrics (`60+` homes, `10+` years, `2` managing partners), four-step methodology (`Consult`, `Design`, `Build`, `Deliver`), and featured projects.
-- **Dynamic Portfolio (`/projects` & `/projects/[slug]`):** Staggered 12-column editorial grid covering 11 projects; individual case studies with sticky metadata rail (`client`, `location`, `sector`, `year`, `scope`, `relatedService`), stats grid, Markdown narrative, `WIDE` gallery image flag support, and Next Project navigation.
-- **Services (`/services` & `/services/design-planning`):** Overview of four capabilities (`Design & Planning`, `Residential Construction`, `Commercial & Multi-Storied`, `End-to-End Delivery`) and a dedicated Design & Planning page linked to a real project.
-- **About & Leadership (`/about`):** Content-Layer-driven company story, mission/vision statements, founding partner profiles, core values, and editorial teasers to Team and Anniversary pages.
-- **Team Showcase (`/team`):** 10-photo editorial gallery featuring site, engineering, and craftsmanship teams (delivered via PR #2).
-- **10th Anniversary (`/anniversary`):** 12-photo milestone essay commemorating 2016–2026, including a cropped detail visual of the commemorative memento (delivered via PR #1 & #2).
-- **Contact & Enquiry (`/contact`):** Web3Forms progressive-enhancement form (native HTML `POST` fallback + async `fetch` state handling), client-side validation, honeypot (`botcheck`), `aria-live` announcements, direct phone/email links, and Google Maps link.
-- **Global Navigation & Utilities:** Scroll-aware transparent header (light/dark themes), accessible mobile dialog (`aria-modal`, focus trap, `Escape`), floating WhatsApp quick-contact CTA (`wa.me`), `prefers-reduced-motion` reveals, branded `404`, and `/certifications` redirect to `/about`.
-- **Editorial Admin (`/admin`):** Sveltia CMS workspace mapped directly to the `projects` collection and `about` singleton.
+## CMS Architecture & Client Adoption
 
----
+Editors manage content at `/admin` through Sveltia CMS, which commits changes back to Git as Markdown and triggers a site rebuild. Two collections are exposed: a multi-entry `projects` folder (`src/content/projects/*.md`) and the `about` singleton (`src/content/about/index.md`).
 
-## 04. Engineering Contributions
+The main integration snag was media path resolution: Astro's `image()` Zod helper expects paths relative to each Markdown file (`../../assets/...`), while Sveltia uploads relative to the repo root (`/src/assets/...`). Pairing those two settings with `omit_empty_optional_fields: true` fixed thumbnail previews without breaking builds.
 
-### Product & Frontend Engineering
-Built a static-first Astro 7 + Tailwind CSS v4 + strict TypeScript application with modular layout/shell components, fluid `clamp()` typography (`Cormorant Garamond` + `Outfit`), a custom architectural color system, responsive `srcset` imagery processed at build time via `sharp`, and accessible interaction patterns (dialog focus trapping, reduced-motion handling, single `<h1>` per page).
+After launch, a non-technical co-founder used the live CMS directly to test About page edits and update completion years across four completed projects. See [docs/CMS_GUIDE.md](docs/CMS_GUIDE.md) for schema details and limitations.
 
-### CMS & Content Systems
-Migrated the About page from hardcoded markup into strict Zod-validated Astro Content Collections (`src/content.config.ts`) and integrated Sveltia CMS (`@0.271.2`) with editor-friendly labels, hints, sorting, filtering, 20 MB upload caps, filename slugification, and optional-field omission. Debugged asset-path resolution between repo-root `media_folder` and file-relative `public_folder` so CMS thumbnails work cleanly with Astro ESM imports. Verified end-to-end CRUD and media operations in a 12-commit QA cycle, followed by **live production adoption** — a non-technical co-founder independently authored 7 commits on production `master` updating completion years on 4 completed projects.
+## Cloud & DevOps
 
-### Cloud & DevOps Engineering
-Deployed static builds on **Cloudflare Pages** with Git-based feature branches and pull requests (`#1`, `#2`, `#3`), isolated Git worktree E2E testing, edge caching/security headers (`public/_headers`), and a **GitHub Actions CI quality gate** (`.github/workflows/ci-quality-gate.yml`) pinned to Node `22.12.0` in production (`24.18.0` in this snapshot) with `concurrency` cancellation, least-privilege `permissions: contents: read`, lockfile `npm ci`, deterministic post-build verification (`scripts/verify-build.mjs`), and Lighthouse CI (`.lighthouserc.json`).
+Hosting runs on Cloudflare Pages, connected to Git for builds and deployments. Pull requests and pushes to `main` trigger [`.github/workflows/ci-quality-gate.yml`](.github/workflows/ci-quality-gate.yml) with `concurrency` cancellation and read-only `contents` permissions:
 
-### Performance, Quality & Security
-Executed two documented local performance audits (self-correcting inline-JS reporting and identifying mobile `srcset` waste), hardened OAuth callback handling against CSRF/origin spoofing/XSS/popup hijacking before migrating to an external Cloudflare Worker, enforced scoped `COOP: unsafe-none` only on `/admin/*`, kept zero committed secrets across all 49 production commits, and completed targeted pre-release hardening in this snapshot (SRI on the CMS entry bundle, escaped CMS rendering, local-only Lighthouse output, hardened verifier + built-in Node regression tests, responsive portrait/gallery sizing).
+1. `npm ci` (lockfile install on Node `24.18.0`)
+2. `npm test` (Node built-in test runner for verifier and project-ordering helpers)
+3. `npm run build` (static Astro compile into `./dist`)
+4. `npm run verify` (checks required files, `<title>`, meta descriptions, internal links, and `srcset` targets)
+5. `npx @lhci/cli@0.14.x autorun` (SEO `>= 0.9` error; Accessibility and Best Practices `>= 0.9` warn; local filesystem report output)
 
-### Commercial Delivery & Operations
-Managed initial production launch, custom domain cutover (`primehomesknr.com`), mobile/SEO hardening fixes, ongoing feature additions (Platinum Villas, 10th Anniversary, Team Showcase), CMS onboarding, and post-launch maintenance planning.
+This repo runs automated quality checks, not a full custom CD pipeline — Cloudflare dashboard configuration (build overrides, DNS/TLS, environment variables, HSTS) and the external CMS Worker live outside this repository. There is no Kubernetes, Terraform, uptime monitoring, or error-tracking SDK.
 
----
-
-## 05. System Architecture
+## Architecture
 
 ```mermaid
 flowchart LR
-  Visitor["Site Visitor"] --> Edge["Cloudflare Pages\n(Static SSG + _headers)"]
-  Visitor -->|"Native POST / fetch"| W3F["Web3Forms API\n(External)"]
-  Visitor -->|"External links"| Social["WhatsApp / Maps / Social\n(External)"]
+  Visitor["Visitor"] --> Edge["Cloudflare Pages\n(Static SSG + _headers)"]
+  Visitor -->|"POST / fetch"| W3F["Web3Forms API"]
+  Visitor --> External["WhatsApp / Maps / Social"]
 
-  Editor["Client Editor Browser"] --> Admin["/admin\nSveltia CMS 0.271.2"]
-  Admin -->|"auth_type: additions"| Worker["CMS Additions Worker\n(External · out-of-repo)"]
-  Worker -->|"Git commits"| GH["GitHub Repository\n(Private Prod Repo)"]
+  Editor["Client Editor"] --> Admin["/admin\nSveltia CMS"]
+  Admin -->|"auth_type: additions"| Worker["CMS Additions Worker\n(External)"]
+  Worker -->|"Git commits"| GH["GitHub Repository"]
 
   Dev["Engineer"] -->|"Branches & PRs"| GH
-  GH -->|"push / PR to master"| CI["GitHub Actions\nci-quality-gate.yml\nbuild · verify · lhci"]
-  GH -.->|"Git-connected deploy\n(Dashboard external)"| Edge
+  GH -->|"push / PR"| CI["GitHub Actions\nci-quality-gate.yml"]
+  GH -.->|"Git-connected deploy"| Edge
 ```
 
-External components (`Cloudflare Pages` dashboard config, `Web3Forms` account settings, and the `Sveltia CMS Additions Worker` source/secrets) are managed outside this repository and are clearly separated in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/SECURITY.md](docs/SECURITY.md).
+## Tech Stack
 
----
-
-## 06. Technology Stack
-
-| Layer | Technologies |
+| Layer | Tools |
 | --- | --- |
-| Application & SSG | Astro `7.2.10`, TypeScript (strict), Vite `8.2.2`, esbuild `0.28.2` |
-| Styling & Typography | Tailwind CSS `4.3.3` (`@tailwindcss/vite`), Google Fonts (`Cormorant Garamond`, `Outfit`) |
-| Media & Content | Astro Content Layer (`glob` + Zod), `sharp` `0.35.4` (WebP generation) |
-| CMS & Auth Boundary | Sveltia CMS `@0.271.2`, external Cloudflare Worker (`auth_type: additions`) |
+| Framework & Build | Astro `7.2.10`, TypeScript (strict), Vite `8.2.2`, esbuild `0.28.2` |
+| Styling & Fonts | Tailwind CSS `4.3.3` (`@tailwindcss/vite`), `Cormorant Garamond`, `Outfit` |
+| Content & Media | Astro Content Layer (`glob` + Zod), `sharp` `0.35.4` (WebP) |
+| CMS & Auth | Sveltia CMS `@0.271.2`, external Cloudflare Worker (`auth_type: additions`) |
 | Integrations | Web3Forms, WhatsApp (`wa.me`), Google Maps, `@astrojs/sitemap` `3.7.4` |
-| Hosting & Edge | Cloudflare Pages, `public/_headers` |
-| CI & QA | GitHub Actions (`Node 24.18.0` snapshot / `22.12.0` baseline), `scripts/verify-build.mjs`, `node:test`, Lighthouse CI (`@lhci/cli@0.14.x`) |
+| Hosting & CI | Cloudflare Pages, `public/_headers`, GitHub Actions, `node:test`, Lighthouse CI (`@lhci/cli@0.14.x`) |
 
----
+## Key Engineering Decisions
 
-## 07. Engineering Decisions & Technical Challenges
+- **Static-first output:** Shipping pre-rendered HTML and WebP images avoids a database, runtime server maintenance, and most web attack surface; only three small inline UI scripts ship to visitors.
+- **External Additions Worker for CMS auth:** Initial self-hosted Pages Functions OAuth hit a `public_repo` scope conflict on the private repository, so auth moved to a dedicated Additions Worker to avoid handing editors broad GitHub repo tokens.
+- **Scoped `COOP: unsafe-none`:** Applied only to `/admin/*` in `public/_headers` so CMS popup messaging keeps working without relaxing isolation on public pages.
+- **Deterministic project helpers and build verifier:** `src/utils/projects.ts` keeps portfolio ordering stable and prevents deleted CMS slugs from breaking `/services/design-planning`, while `scripts/verify-build.mjs` catches missing pages or broken assets before deploy.
 
-| Challenge | Decision & Outcome |
-| --- | --- |
-| **Sveltia thumbnails vs. Astro ESM imports** | Aligned repo-root `media_folder` (`/src/assets/...`) with file-relative `public_folder` (`../../assets/...`) and enabled `omit_empty_optional_fields: true` so thumbnails render in CMS while satisfying Astro `image()` Zod validation. |
-| **GitHub OAuth scope mismatch on private repo** | Hardened self-hosted Pages Functions callback handling (CSRF cookie, `TRUSTED_ORIGINS`, `serializeForScript`, strict `postMessage` handshake), then hit a `public_repo` scope mismatch on the private repo. Migrated production auth to a dedicated **Sveltia CMS Additions Worker** (`auth_type: additions`) so clients never receive broad repo-wide OAuth tokens. *(Legacy `functions/api/*` endpoints were removed in this snapshot.)* |
-| **Admin popup isolation without weakening public pages** | Scoped `Cross-Origin-Opener-Policy: unsafe-none` strictly to `/admin/*` in `public/_headers`, keeping default isolation across public routes. |
-| **CMS deletion breaking static builds** | Added `src/utils/projects.ts` deterministic sorting and null-guarded fallback resolution in `/services/design-planning` and `/projects/[slug]` so renaming or deleting entries in CMS cannot crash production builds *(snapshot hardening; not yet deployed to live `master`)*. |
-| **Post-build integrity without heavy tooling** | Built `scripts/verify-build.mjs` (zero dependencies) checking required artifacts, `<title>`, `<meta name="description">`, and all internal links/`srcset` targets; hardened directory resolution and added `node:test` fixtures *(snapshot hardening)*. |
-| **Mobile image payload over-fetching** | Follow-up CDP audit caught missing responsive `srcset` sizing; added natural-width-matched `widths`/`sizes` on primary heroes (production) and subsequently on founder portraits, galleries, and service cards (snapshot — eliminating `331 KiB` of responsive-image waste on `/about` in local lab checks). |
+More detail is in [docs/DECISIONS.md](docs/DECISIONS.md).
 
-Full ADRs live in [docs/DECISIONS.md](docs/DECISIONS.md).
+## Local Setup
 
----
-
-## 08. Quality & Performance Evidence
-
-All metrics below specify their exact provenance — no live CrUX, uptime, or business-conversion metrics are fabricated:
-
-- **Production Git-history evidence (`23903e1`):** 49 commits across 3 merged PRs; 12 automated CMS QA commits verifying CRUD/media/cleanup; 7 live client-authored CMS commits across `about` and 4 project entries.
-- **Automated CI configuration (`.github/workflows/ci-quality-gate.yml`):** Configured for `push`/`pull_request` to `main` in this snapshot (Node `24.18.0`, `npm ci`, `npm test`, `npm run build`, `npm run verify`, `lhci autorun`; production baseline `23903e1` targeted `master` on Node `22.12.0` without `npm test`). Historical GitHub Actions pass/fail logs from the private repo are not republished here.
-- **Local build verification (this snapshot):** `npm run build` compiled **21 static routes** and **286 WebP images**; `npm run verify` checked **945 internal links and assets across 20 HTML pages** (`0` errors).
-- **Local regression tests (this snapshot, Node `24.18.0`):** `npm test` — `7/7` passing (`verify-build.mjs` path/directory/traversal/fixture tests + `src/utils/projects.ts` sorting/fallback tests).
-- **Local Lighthouse CI lab results** (localhost static `dist/`, `numberOfRuns: 1`, **not live production CDN timings**; full comparison in [docs/QA_EVIDENCE.md](docs/QA_EVIDENCE.md)):
-
-| Route | Baseline `23903e1` (Perf / A11y / BP / SEO) | Snapshot (Perf / A11y / BP / SEO) | Notes |
-| --- | --- | --- | --- |
-| `/` | `99` / `100` / `100` / `100` | `99` / `100` / `100` / `100` | `LCP 1.8 s`, `CLS 0`, `TBT 0 ms` |
-| `/about` | `93` / `100` / `100` / `100` | `92` / `100` / `100` / `100` | `uses-responsive-images`: `331 KiB` → `0 KiB`; `LCP 3.2 s → 3.0 s`; 1-pt dip from single-run `TBT 140 ms` |
-| `/projects` | `89` / `100` / `100` / `100` | `89` / `100` / `100` / `100` | `LCP 3.7 s`, `CLS 0`, `TBT 0 ms` (remaining responsive-image tuning documented) |
-| `/contact` | `95` / `100` / `100` / `100` | `93` / `100` / `100` / `100` | `LCP 2.9 s`, `CLS 0`; 2-pt dip from single-run `TBT 150 ms` |
-
----
-
-## 09. Local Development
-
-Requires **Node.js `>=22.12.0`** (note: `npm test` imports a `.ts` helper directly and requires **Node `22.18+` / `24+`** for native type stripping).
+Requires Node.js `>=22.12.0` (`npm test` imports a `.ts` helper directly and needs Node `22.18+` or `24+`).
 
 ```bash
 npm ci
-cp .env.example .env   # Optional locally; set PUBLIC_WEB3FORMS_KEY for live form POSTs
-npm run dev            # Start local Astro dev server
-npm run build          # Compile static site into ./dist/
-npm run verify         # Verify required artifacts, metadata, and internal links/assets
-npm test               # Run Node built-in regression tests (Node 22.18+ / 24+)
-npm run preview        # Preview ./dist/ locally
+cp .env.example .env   # Optional; add PUBLIC_WEB3FORMS_KEY to test live form submits
+npm run dev            # Local dev server
+npm test               # Regression tests (verify-build + project helpers)
+npm run build          # Static build to ./dist/
+npm run verify         # Check artifacts, metadata, internal links, and srcset targets
+npm run preview        # Serve ./dist/ locally
 ```
 
-The CMS backend configuration in `public/admin/config.yml` uses sanitized placeholders (`repo`, `branch`, `base_url`). **This public showcase snapshot does not connect to or provide access to the client's operational CMS.**
+The placeholders in `public/admin/config.yml` intentionally do not grant access to the live CMS backend.
 
----
+## Documentation
 
-## 10. Documentation & Known Limitations
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Application layers, content collections, and external boundaries.
+- [docs/CMS_GUIDE.md](docs/CMS_GUIDE.md) — Sveltia CMS configuration, media path setup, editor workflow, and limitations.
+- [docs/DEPLOYMENT_AND_OPS.md](docs/DEPLOYMENT_AND_OPS.md) — Hosting, environment variables, CI workflow, rollback, and maintenance.
+- [docs/SECURITY.md](docs/SECURITY.md) — Headers, OAuth evolution, SRI caveat, secret handling, and external Worker review items.
+- [docs/DECISIONS.md](docs/DECISIONS.md) — Core architectural choices and trade-offs.
+- [docs/QA_EVIDENCE.md](docs/QA_EVIDENCE.md) — Build checks, tests, Lighthouse lab methodology, and known gaps.
+- [docs/screenshots/README.md](docs/screenshots/README.md) — Screenshot catalogue.
 
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — System layers, content collections, routes, and external boundaries.
-- [docs/CMS_GUIDE.md](docs/CMS_GUIDE.md) — Sveltia CMS architecture, schema mapping, editor workflow, and limitations.
-- [docs/DEPLOYMENT_AND_OPS.md](docs/DEPLOYMENT_AND_OPS.md) — Hosting, env vars, CI gate, release workflow, and rollback.
-- [docs/SECURITY.md](docs/SECURITY.md) — Security headers, OAuth evolution, SRI caveat, and external Worker review checklist.
-- [docs/DECISIONS.md](docs/DECISIONS.md) — Key engineering decisions and lessons learned.
-- [docs/QA_EVIDENCE.md](docs/QA_EVIDENCE.md) — Verification results, audit evolution, Lighthouse methodology, and CMS QA record.
-- [PUBLICATION_MANIFEST.md](PUBLICATION_MANIFEST.md) — Publication eligibility, redactions, and pending approvals.
+A few cleanup items in this public repo — removing legacy OAuth endpoints, adding SRI on the Sveltia entry script, escaping plain-text CMS fields on `/about`, switching Lighthouse CI to local filesystem output, adding `src/utils/projects.ts`, and adding responsive image sizes on `/about` — are hardening changes not yet deployed to the live site. Unfinished `/privacy` and `/terms` draft pages are also omitted here.
 
-**Honest Scope & Limitations:**
-- Delivered production `master` (`23903e1`) still contains unused legacy `functions/api/*` files, `set:html` on four plain-text `/about` fields, unhashed CDN script loading, and `temporary-public-storage` in `.lighthouserc.json`. Those fixes live in this snapshot and the private remediation branch — they are **not** claimed as deployed.
-- This project intentionally does **not** use Kubernetes, Terraform, server databases, synthetic uptime monitoring, or a full Playwright E2E CI suite.
-- Unfinished legal placeholder pages (`/privacy`, `/terms`) from the private production repo are omitted from this public snapshot so no incomplete legal drafts are published.
-- Internal security configuration of the external CMS Additions Worker, Cloudflare Dashboard HSTS/env settings, and Web3Forms domain allowlist require external verification outside this repo.
+## Ownership
 
----
-
-## 11. Ownership & Attribution
-
-No open-source license has been granted. See [LICENSE.NOTICE.md](LICENSE.NOTICE.md).
-
-- **Engineering & Code Contributions:** Jishnu PP (`gshnup`). Published as an authorized portfolio showcase; no open-source redistribution license is granted.
-- **Client Brand, Copy, Photography & Project Data:** Property of Prime Homes Builders & Developers (and respective homeowners/contributors where applicable). Not licensed for reuse without explicit written permission.
-- **Third-Party Dependencies:** Governed by their respective open-source licenses (`package-lock.json`).
+No open-source license is granted for this repository. Code and documentation are authored by Jishnu PP (`gshnup`); Prime Homes branding, copy, and photography belong to Prime Homes Builders & Developers; third-party dependencies keep their respective licenses. See [NOTICE.md](NOTICE.md).
