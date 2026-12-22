@@ -1,14 +1,12 @@
-# Screenshot Inventory
+# Screenshots
 
-All 6 images below are **genuine captures** (zero mockups, zero tokens, zero homeowner names, zero live Worker URLs). Approved for portfolio showcase presentation by Prime Homes Builders & Developers.
+| File | Dimensions | Description |
+| --- | --- | --- |
+| `homepage-desktop.png` | `1440×900` | Homepage hero and navigation on desktop. |
+| `homepage-mobile.png` | `780×1688` (`390×844` @ `2×`) | Homepage layout, mobile header toggle, and WhatsApp CTA on a mobile viewport. |
+| `projects-grid.png` | `1440×900` | Projects portfolio grid header and lead project card. |
+| `project-detail.png` | `1440×900` | Platinum Villas case-study hero (captured with `prefers-reduced-motion: reduce`). |
+| `about-page.png` | `1440×900` | About page header and studio photography. |
+| `cms-engineering.png` | `1440×813` | Authenticated Sveltia CMS split-pane editor for Platinum Villas (browser chrome cropped). |
 
-| File | Resolution | Size | Source | Notes |
-| --- | --- | --- | --- | --- |
-| `homepage-desktop.png` | `1440x900` | `1,122.5 KB` | Local `dist/` `/` | Hero identity above the fold. |
-| `homepage-mobile.png` | `780x1688` (`390x844` @ `2x`) | `780.1 KB` | Local `dist/` `/` | True mobile CDP emulation (header toggle, hero, WhatsApp FAB). |
-| `projects-grid.png` | `1440x900` | `739.8 KB` | Local `dist/` `/projects/` | Anonymized portfolio grid header + lead card. |
-| `project-detail.png` | `1440x900` | `1,285.6 KB` | Local `dist/` `/projects/platinum-villas/` | Captured under `prefers-reduced-motion: reduce` (see `docs/QA_EVIDENCE.md` note on `.img-reveal` `clip-path`). |
-| `about-page.png` | `1440x900` | `310.1 KB` | Local `dist/` `/about/` | Editorial header + design studio image (no portraits above fold). |
-| `cms-engineering.png` | `1440x813` | `1,003.8 KB` | Authenticated Sveltia CMS (`Platinum Villas` editor) | Real split-pane editor + live preview demonstrating `../../assets/projects/master/platinum-villas-01.jpg` thumbnail resolution, Markdown editing, and custom hints. Browser chrome (URL bar, tabs, profile avatar) cropped cleanly; zero homeowner entries shown. *The public showcase uses placeholder config and does not connect to the live CMS.* |
-
-*The collections-list screenshot supplied alongside the editor capture was intentionally omitted because it listed all 10 real homeowner project names alongside browser chrome and profile imagery.*
+Site screenshots are captured from the local static build using sanitized project data. The CMS screenshot shows the live editor for Platinum Villas; this repository uses placeholder CMS config and does not connect to the client's backend.

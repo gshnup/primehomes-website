@@ -1,45 +1,38 @@
-# Deployment & Production Operations
+# Deployment & Operations
 
 ## Hosting & Runtime
 
-- **Platform:** Cloudflare Pages (static asset hosting from `./dist`).
-- **Build runtime:** Node.js `>=22.12.0` (`npm test` requires `22.18+` / `24+` for native `.ts` imports; this snapshot's CI workflow pins `24.18.0`, matching the validated local runtime, while historical baseline `23903e1` pinned `22.12.0`).
-- **Build command:** `npm run build` → outputs static site to `./dist`.
-- **Key environment variable:** `PUBLIC_WEB3FORMS_KEY` (required at build time for live `/contact` submissions; see `.env.example`). It is embedded in compiled HTML by design because Web3Forms accepts direct browser form `POST`s.
+- **Platform:** Cloudflare Pages serving static files from `./dist`.
+- **Node.js:** `>=22.12.0` for Astro builds. `npm test` imports `src/utils/projects.ts` directly and requires Node `22.18+` or `24+` for native type stripping. GitHub Actions pins Node `24.18.0`.
+- **Build command:** `npm run build`
+- **Environment variable:** `PUBLIC_WEB3FORMS_KEY` is required at build time for live `/contact` submissions (see `.env.example`). It is embedded in compiled HTML by design because Web3Forms receives direct browser form `POST`s.
 
-*External config note:* Exact Cloudflare Pages dashboard settings (build command override, Node version pin, custom domain DNS/TLS, HSTS toggle, preview branch policy) are managed in the Cloudflare dashboard and are not exported as IaC in this repository.
+Cloudflare Pages dashboard settings — build overrides, custom domain DNS/TLS, HSTS toggle, preview branch policy, and environment variables — are managed in the dashboard rather than as infrastructure-as-code in this repository.
 
-## Release & Branching Workflow
+## CI vs. Deployment
 
-Production changes on the private repository followed a pull-request workflow:
+This project separates automated quality checks from hosting deployment:
 
-1. Create a feature branch from `master` (e.g., `feature/primehomes-anniversary`, `feature/primehomes-team-update`, `feat/cms-admin-upgrade`).
-2. Run local validation (`npm run build`, `npm run verify`, and isolated worktree testing when touching CMS config).
-3. Open a pull request into `master` — triggering `.github/workflows/ci-quality-gate.yml`:
-   - `concurrency` cancellation per branch/ref.
-   - Least-privilege `permissions: contents: read`.
-   - `npm ci` (lockfile v3 reproducibility).
-   - `npm run build`.
-   - `npm run verify` (required artifacts, metadata, internal links/`srcset`).
-   - `npx @lhci/cli@0.14.x autorun` (SEO `>=0.9` error; Accessibility and Best Practices `>=0.9` warn).
-4. Merge PR into `master` (PR #1, PR #2, PR #3 verified in production history).
+- **Continuous Integration (in this repo):** `.github/workflows/ci-quality-gate.yml` runs on pushes and pull requests to `main` with per-ref `concurrency` cancellation and `permissions: contents: read`. It runs `npm ci`, `npm test`, `npm run build`, `npm run verify`, and `npx @lhci/cli@0.14.x autorun` (SEO `>= 0.9` error; Accessibility and Best Practices `>= 0.9` warn).
+- **Deployment (external):** Cloudflare Pages builds and deploys from its Git integration. This repository does not define a custom deployment pipeline, Terraform/IaC stack, or automated release promotion.
 
-**Snapshot note:** In this snapshot repository, `.github/workflows/ci-quality-gate.yml` triggers on `main` (instead of production `master`), pins Node `24.18.0`, runs `npm test` alongside `npm run build` and `npm run verify`, and `.lighthouserc.json` uses `upload.target: "filesystem"` (`./.lighthouseci`) so CI reports are not uploaded to public third-party storage.
+Feature work followed a pull-request workflow: branch from the default branch, run local build/verify checks, open a PR so CI runs, and merge after review.
 
 ## Edge Headers (`public/_headers`)
 
-- Global security headers (`nosniff`, `SAMEORIGIN`, `strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`).
-- Long-lived immutable caching on content-hashed `/_astro/*` bundles (`max-age=31536000, immutable`).
-- Admin route scoping (`/admin/*`): `X-Robots-Tag: noindex, nofollow`, `Cache-Control: no-store, no-cache, must-revalidate`, and `Cross-Origin-Opener-Policy: unsafe-none` (required for authentication popup `window.opener` messaging).
+- **Site-wide:** `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy: camera=(), microphone=(), geolocation=()`.
+- **Static assets (`/_astro/*`):** `Cache-Control: public, max-age=31536000, immutable`.
+- **Admin route (`/admin/*`):** `X-Robots-Tag: noindex, nofollow`, `Cache-Control: no-store, no-cache, must-revalidate`, and `Cross-Origin-Opener-Policy: unsafe-none` (needed so the auth popup retains `window.opener` messaging).
 
-## Rollback & Recovery
+## Rollback & Backups
 
-- **Content or code rollback:** Because both application code and CMS content live in Git, any bad edit or release can be reverted via `git revert <commit>` and redeployed through Cloudflare Pages (or promoted via the Cloudflare Pages deployment rollback UI).
-- **Backup posture:** Full source/content history resides in the private GitHub repository. External Additions Worker source code, `wrangler` configuration, secrets, and recovery contacts must be backed up separately outside this repo.
+Because both source code and CMS content live in Git, any faulty release or content edit can be reverted with `git revert <commit>` and redeployed, or rolled back directly to a previous deployment in the Cloudflare Pages dashboard.
 
-## Maintenance Considerations
+The external Sveltia CMS Additions Worker source, `wrangler` config, and secrets are separate from this repository and must be backed up and rotated independently.
 
-- Pin and re-verify the SHA-384 integrity hash whenever upgrading `@sveltia/cms` in `public/admin/index.html`.
-- Review `package-lock.json` updates deliberately and test `npm run build && npm run verify`.
-- Confirm `PUBLIC_WEB3FORMS_KEY` presence and domain restriction in Web3Forms when rotating keys or changing domains.
-- Note: no synthetic uptime monitoring, error-tracking SDK (e.g., Sentry), or automated Dependabot config is installed.
+## Routine Maintenance
+
+- Recompute and update the SHA-384 `integrity` hash in `public/admin/index.html` whenever bumping `@sveltia/cms`.
+- Review `package-lock.json` changes intentionally and run `npm test`, `npm run build`, and `npm run verify`.
+- Keep the Web3Forms allowed-domain list updated when rotating `PUBLIC_WEB3FORMS_KEY` or changing domains.
+- Note that this project has no synthetic uptime monitoring, error-tracking SDK (such as Sentry), or automated Dependabot configuration.
